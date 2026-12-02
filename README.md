@@ -47,7 +47,7 @@ npm.cmd run tauri:dev:ash --prefix app
 
 To create a portable ZIP locally, run `npm.cmd run tauri:build:ash --prefix app` after the dependency and extension steps above. Run `./scripts/make-portable.ps1` after the build. The ZIP is saved under `packaging/out/`.
 
-Pushing a new `ash-v*` tag builds and publishes both Windows x64 packages through GitHub Actions.
+Pushing a new `ash-v*` tag builds and publishes the Windows x64 portable ZIP and single-file setup launcher through GitHub Actions.
 
 ## Credits and license
 
