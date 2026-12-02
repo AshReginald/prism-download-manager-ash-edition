@@ -2,14 +2,14 @@
 
 Prism giúp bạn tải tệp từ Internet, tạm dừng khi cần và tìm lại tệp đã tải.
 
-**[Tải script cài Prism cho Windows](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.ps1)** · **[Hướng dẫn cài và dùng bằng tiếng Việt](docs/huong-dan.md)**
+**[Tải script cài Prism cho Windows](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd)** · **[Hướng dẫn cài và dùng bằng tiếng Việt](docs/huong-dan.md)**
 
 A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGraphy/prism-download-manager) with HeroUI controls and a translucent jade theme. The light theme shows apricot branches and petals. The dark theme shows a lotus pond.
 
 ## Install on Windows x64
 
-1. Download [`install_prism_ash.ps1`](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.ps1) on Windows 10 or 11 (x64).
-2. Download [install_prism_ash.cmd](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) to the same folder and double-click it. Errors stay visible until you press a key.
+1. Download [`install_prism_ash.ps1`](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) on Windows 10 or 11 (x64).
+2. Double-click install_prism_ash.cmd. It downloads and verifies the setup script automatically. Errors stay visible until you press a key.
 3. Choose where to put the **Prism Ash Edition** folder and click **OK**. Setup downloads and verifies Prism, installs WebView2 if needed, and opens Prism automatically.
 
 To open Prism later, double-click **start_prism_ash.cmd** in the folder that setup created. Your settings, downloads, and logs are in its **data** folder. The browser extension is optional and can be set up in **Settings → Browser integration**.

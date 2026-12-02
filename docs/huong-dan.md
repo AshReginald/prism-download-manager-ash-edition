@@ -4,9 +4,9 @@ Hướng dẫn này dành cho máy dùng Windows 10 hoặc 11 loại 64 bit. B�
 
 ## 1. Tải và cài Prism
 
-1. Bấm [Tải tệp cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.ps1) và chờ tải xong.
-2. Bấm biểu tượng thư mục màu vàng trên thanh dưới cùng của màn hình. Bên trái, chọn **Tải xuống (Downloads)**. Tìm tệp **install_prism_ash.ps1**. Windows có thể chỉ hiện tên **install_prism_ash**.
-3. Tải thêm [tệp mở cài đặt install_prism_ash.cmd](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) vào cùng thư mục. Bấm đúp **install_prism_ash.cmd**. Nếu có lỗi, cửa sổ sẽ giữ lại. Chụp ảnh toàn bộ cửa sổ để gửi người hỗ trợ.
+1. Bấm [Tải tệp cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) và chờ tải xong.
+2. Bấm biểu tượng thư mục màu vàng trên thanh dưới cùng của màn hình. Bên trái, chọn **Tải xuống (Downloads)**. Tìm tệp **install_prism_ash.cmd**. Windows có thể chỉ hiện tên **install_prism_ash**.
+3. Bấm đúp **install_prism_ash.cmd**. Tệp tự tải các thành phần cần thiết. Nếu có lỗi, cửa sổ sẽ giữ lại để bạn chụp ảnh gửi người hỗ trợ.
 4. Khi cửa sổ chọn thư mục hiện ra, bấm vào nơi bạn muốn đặt Prism, ví dụ **Tài liệu (Documents)**, rồi bấm **OK**. Tệp cài sẽ tạo thư mục **Prism Ash Edition** bên trong chỗ bạn chọn.
 5. Đợi một lát để Prism tải và tự mở. Nếu có cửa sổ chào mừng, bấm **Bỏ qua (Skip)** để vào màn hình chính.
 
