@@ -14,6 +14,8 @@ A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGr
 
 To open Prism later, double-click **start_prism_ash.cmd** in the folder that setup created. Your settings, downloads, and logs are in its **data** folder. The browser extension is optional and can be set up in **Settings → Browser integration**.
 
+If **Run with PowerShell** closes before the folder picker appears, Windows PowerShell may have blocked the script. See the ZIP steps below if your computer allows Prism to run. [PowerShell execution policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)
+
 **Windows 11 Smart App Control.** Version 1.2.15 is unsigned. Windows may finish installing it and then block Prism when it opens. If the message says **Smart App Control blocked an app**, use a release signed by a trusted publisher when one is available. Microsoft explains why this block has no per-app exception. [Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ### Portable

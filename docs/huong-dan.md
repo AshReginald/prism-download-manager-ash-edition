@@ -57,6 +57,7 @@ Nếu bản ZIP báo thiếu WebView2, dùng tệp cài ở mục 1. Tệp cài 
 ## Nếu có trục trặc
 
 - **Không tìm thấy tệp cài.** Tìm **install_prism_ash** trong thư mục **Tải xuống (Downloads)** hoặc mở danh sách tệp đã tải của trình duyệt.
+- **Bấm Chạy với PowerShell mà không thấy cửa sổ chọn thư mục.** Windows PowerShell có thể đang chặn tệp cài và tự đóng cửa sổ. Nếu máy của bạn cho phép mở Prism, bạn có thể làm theo mục **Dùng bản ZIP** để giải nén trực tiếp. Nếu máy đã báo **Smart App Control** khi mở Prism, cùng bản ZIP đó vẫn có thể bị chặn. [Giải thích của Microsoft về PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)
 - **Đã có thư mục Prism Ash Edition.** Mở lại tệp cài và chọn chỗ khác. Thư mục cũ có thể chứa các tệp bạn đã tải.
 - **Prism không tải được tệp từ một trang web.** Thử địa chỉ mẫu ở mục 3. Nếu tệp mẫu tải được, trang bạn muốn tải có thể yêu cầu đăng nhập hoặc nút bạn đã sao chép chỉ dẫn đến một trang xem. Hãy thử tìm nút tải tệp trên trang đó hoặc tải bằng trình duyệt.
 - **Bộ cài báo lỗi hoặc Prism không mở.** Nếu hộp thoại ghi **Smart App Control**, xem hướng dẫn ở mục 1. Với lỗi khác, chụp ảnh hộp thoại và cho biết bạn đã bấm đến bước nào. [Nơi báo lỗi Prism Ash Edition](https://github.com/AshReginald/prism-download-manager-ash-edition/issues)
