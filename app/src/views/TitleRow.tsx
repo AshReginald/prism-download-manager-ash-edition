@@ -108,7 +108,9 @@ export function TitleRow() {
         label={density === "compact" ? t("Comfortable rows") : t("Compact rows")}
         onClick={() => void patchSettings({ appearance: { density: density === "compact" ? "comfortable" : "compact" } })}
       />
-      <IconButton variant="button" icon="columns" size={16} label={t("Columns")} onClick={(e) => openMenuAt(e.currentTarget, [{ heading: t("Visible columns") }, ...columns()])} />
+      <IconButton variant="button" icon="columns" size={16} label={t("Columns")} onClick={(e) => {
+        if (e.currentTarget instanceof HTMLElement) openMenuAt(e.currentTarget, [{ heading: t("Visible columns") }, ...columns()]);
+      }} />
     </div>
   );
 }

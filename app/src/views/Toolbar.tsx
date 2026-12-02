@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Button, InputGroup } from "@heroui/react";
 import { useShallow } from "zustand/react/shallow";
 import { IconButton } from "../components/IconButton";
 import { Icon } from "../design/icons";
@@ -29,14 +30,14 @@ export function Toolbar() {
   const anyPausable = sel.some((i) => canPause(i.status));
 
   return (
-    <header className="toolbar" data-tauri-drag-region role="toolbar" aria-label={t("Download actions")}>
+    <header className="prism-toolbar" data-tauri-drag-region role="toolbar" aria-label={t("Download actions")}>
       {/* The buttons that don't fit a narrow window (or long labels) drop out of sight; the
           search and the window buttons always stay (#182), and Settings in the compact view. */}
       <div className="toolbar__tools" data-tauri-drag-region>
-      <button type="button" className="btn btn--primary" onClick={actions.openAddUrl} data-tip={t("Add a download address")} data-kbd="Ctrl N">
+      <Button type="button" size="sm" className="toolbar__add" onPress={actions.openAddUrl} data-tip={t("Add a download address")} data-kbd="Ctrl N">
         <Icon name="plus" size={16} strokeWidth={2} />
         {t("Add URL")}
-      </button>
+      </Button>
       <IconButton icon="resume" label={t("Resume")} kbd="Space" disabled={!anyResumable} onClick={() => actions.resume(selection)} />
       <IconButton icon="pause" label={t("Pause")} kbd="Space" disabled={!anyPausable} onClick={() => actions.pause(selection)} />
       <IconButton icon="stop-all" label={t("Stop all")} onClick={actions.pauseAll} />
@@ -83,9 +84,9 @@ function SearchBox() {
     }
   }, [focusTick]);
   return (
-    <label className="input search">
-      <Icon name="search" size={15} />
-      <input
+    <InputGroup className="search">
+      <InputGroup.Prefix><Icon name="search" size={15} /></InputGroup.Prefix>
+      <InputGroup.Input
         ref={ref}
         value={search}
         placeholder={t("Search downloads")}
@@ -99,14 +100,14 @@ function SearchBox() {
           if (e.key === "ArrowDown") document.querySelector<HTMLElement>(".table__body")?.focus();
         }}
       />
-      {search ? (
+      <InputGroup.Suffix>{search ? (
         <button type="button" className="search__clear" aria-label={t("Clear search")} onClick={() => useApp.getState().setSearch("")}>
           <Icon name="close" size={13} />
         </button>
       ) : (
         <span className="kbd">{keyLabel("Ctrl K")}</span>
-      )}
-    </label>
+      )}</InputGroup.Suffix>
+    </InputGroup>
   );
 }
 

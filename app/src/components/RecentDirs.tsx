@@ -12,12 +12,13 @@ export function RecentDirs({ current, onPick }: { current: string; onPick: (dir:
       icon="history"
       variant="button"
       label={t("Recent folders")}
-      onClick={(e) =>
+      onClick={(e) => {
+        if (!(e.currentTarget instanceof HTMLElement)) return;
         openMenuAt(e.currentTarget, [
           { heading: t("Recent folders") },
           ...dirs.map((d) => ({ label: d, checked: d === current.trim(), onSelect: () => onPick(d) })),
-        ])
-      }
+        ]);
+      }}
     />
   );
 }

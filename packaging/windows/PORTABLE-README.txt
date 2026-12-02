@@ -1,14 +1,14 @@
-Prism — portable edition
-========================
+Prism Ash Edition - Windows x64 portable
+=======================================
 
-1. Run prism.exe. All settings, history and tools are kept in the "data" folder
-   next to it (because portable.txt exists), so the folder can live on a USB drive.
-2. Browser integration: Prism registers its native messaging host for the current
-   Windows user on start. Then add the extension:
-     Chrome / Edge / Brave / Opera / Vivaldi: from the Chrome Web Store (it updates
-     by itself) - https://chromewebstore.google.com/detail/prism-download-manager/mmcdeiglkbfbicdjboocmhehodogilfl
-     Firefox: about:debugging -> This Firefox -> Load Temporary Add-on ->
-     extension\firefox\manifest.json
-3. Settings -> Browser integration shows the status and repairs it in one click.
+1. Open start_prism_ash.cmd. Settings, history, managed tools, the WebView2
+   profile, and the default downloads folder are kept under data.
+2. Browser integration: Prism registers the native host for your Windows
+   account on start. The browser extension is packaged in extension.
+   - Chrome / Edge / Brave: enable Developer mode and load extension/chromium.
+   - Firefox: use about:debugging and load extension/firefox/manifest.json.
+3. Settings > Browser integration shows the connection status.
 
-Requires the Microsoft Edge WebView2 runtime (preinstalled on Windows 10/11).
+Requires Microsoft Edge WebView2 Runtime. The install_prism_ash.ps1 script
+installs it if needed. Windows and the browser still manage system settings.
+Update manually from the GitHub Releases page for Prism Ash Edition.

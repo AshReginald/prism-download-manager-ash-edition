@@ -25,11 +25,7 @@ pub struct UpdateInfo {
 /// package manager and the portable zip must stay portable — those get the website instead.
 fn can_self_update() -> bool {
     use tauri::utils::config::BundleType;
-    let portable = std::env::current_exe()
-        .ok()
-        .and_then(|e| e.parent().map(|d| d.join("portable.txt").exists()))
-        .unwrap_or(false);
-    if portable {
+    if prism_core::paths::is_portable() {
         return false;
     }
     match tauri::utils::platform::bundle_type() {
@@ -41,6 +37,9 @@ fn can_self_update() -> bool {
 
 #[tauri::command]
 pub async fn check_update(app: AppHandle) -> CmdResult<Option<UpdateInfo>> {
+    if prism_core::paths::is_portable() {
+        return Ok(None);
+    }
     let updater = app.updater().map_err(|e| e.to_string())?;
     let update = updater.check().await.map_err(|e| {
         tracing::info!("update check failed: {e}");

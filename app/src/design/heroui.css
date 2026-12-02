@@ -1,0 +1,39 @@
+@import "@heroui/styles";
+
+/* Match the desktop theme and accent selected in Prism. */
+:root[data-theme] {
+  --foreground: var(--text-primary);
+  --muted: var(--text-secondary);
+  --surface: var(--surface-raised);
+  --field-background: var(--surface-sunken);
+  --field-foreground: var(--text-primary);
+  --field-placeholder: var(--text-tertiary);
+  --field-border: var(--border-default);
+  --focus: var(--border-focus);
+}
+
+.button.button--primary {
+  --accent: var(--accent-solid);
+  --accent-hover: var(--accent-solid-hover);
+  --accent-foreground: var(--accent-contrast);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--text-link);
+}
+
+.input-group.prism-input {
+  min-width: 0;
+  width: 100%;
+  color: var(--text-primary);
+}
+
+.prism-input > .input-group__input {
+  font-size: var(--text-base);
+  min-width: 0;
+}
+
+.prism-input[data-invalid] {
+  --field-border: var(--danger);
+}

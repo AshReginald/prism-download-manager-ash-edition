@@ -82,7 +82,7 @@ pub struct General {
 impl Default for General {
     fn default() -> Self {
         Self {
-            launch_at_startup: true,
+            launch_at_startup: !crate::paths::is_portable(),
             start_minimized: false,
             close_to_tray: true,
             hide_tray_icon: false,

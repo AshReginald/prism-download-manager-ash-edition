@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Button } from "@heroui/react";
 import { TextField } from "../components/Controls";
 import { LogoMark } from "../components/LogoMark";
 import { WindowFrame } from "../components/WindowFrame";
@@ -80,12 +81,12 @@ export default function AddUrlWindow() {
       </div>
       <footer className="dialog__footer">
         <span className="spacer" />
-        <button type="button" className="btn btn--ghost" onClick={() => void win.close()}>
+        <Button type="button" size="sm" variant="ghost" onPress={() => void win.close()}>
           {t("Cancel")}
-        </button>
-        <button type="button" className="btn btn--primary" disabled={!valid || busy} onClick={submit}>
+        </Button>
+        <Button type="button" size="sm" isDisabled={!valid || busy} onPress={submit}>
           {busy ? t("Checking…") : t("Continue")}
-        </button>
+        </Button>
       </footer>
     </WindowFrame>
   );

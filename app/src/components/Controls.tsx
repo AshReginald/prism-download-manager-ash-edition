@@ -1,6 +1,7 @@
 // Form controls built on the reference classes in design/components.css.
 
 import { type ReactNode, useEffect, useId, useState } from "react";
+import { InputGroup } from "@heroui/react";
 import { Icon, type IconName } from "../design/icons";
 import { formatBytes, parseRate } from "../lib/format";
 import { t } from "../lib/i18n";
@@ -173,12 +174,13 @@ export function TextField({
   const [local, setLocal] = useState(value);
   useEffect(() => setLocal(value), [value]);
   return (
-    <label className={`input${invalid ? " input--invalid" : ""}`}>
-      {icon && <Icon name={icon} size={15} />}
-      <input
+    <InputGroup className="prism-input" data-invalid={invalid || undefined}>
+      {icon && <InputGroup.Prefix><Icon name={icon} size={15} /></InputGroup.Prefix>}
+      <InputGroup.Input
         type={type}
         value={local}
         aria-label={label}
+        aria-invalid={invalid || undefined}
         placeholder={placeholder}
         className={mono ? "t-mono" : undefined}
         autoFocus={autoFocus}
@@ -195,8 +197,8 @@ export function TextField({
           }
         }}
       />
-      {trailing}
-    </label>
+      {trailing && <InputGroup.Suffix>{trailing}</InputGroup.Suffix>}
+    </InputGroup>
   );
 }
 

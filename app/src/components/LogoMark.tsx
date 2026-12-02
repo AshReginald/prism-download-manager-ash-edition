@@ -2,18 +2,18 @@ import { useId } from "react";
 
 const PRISM = "M24.4 9.6a3 3 0 0 1 5.2 0l20.3 37.3a3 3 0 0 1-2.6 4.4H6.7a3 3 0 0 1-2.6-4.4z";
 const RAYS: [string, string, string][] = [
-  ["#ff7f8f", "M41 31.5L61 16", "9 3.5 6 3.5 60"],
-  ["#f2c14e", "M41.6 32.6L62 25", "6 3.5 10 3.5 60"],
-  ["#2ed3a9", "M42 34L62.2 34", "11 3.5 5 3.5 60"],
-  ["#46a8ff", "M42.2 35.4L62 43", "7 3.5 9 3.5 60"],
-  ["#8b7bff", "M42 36.6L61 51.5", "10 3.5 7 3.5 60"],
+  ["var(--jade-gold)", "M41 31.5L61 16", "9 3.5 6 3.5 60"],
+  ["var(--jade-paper)", "M41.6 32.6L62 25", "6 3.5 10 3.5 60"],
+  ["#a4d2b7", "M42 34L62.2 34", "11 3.5 5 3.5 60"],
+  ["#7bb89d", "M42.2 35.4L62 43", "7 3.5 9 3.5 60"],
+  ["#65977c", "M42 36.6L61 51.5", "10 3.5 7 3.5 60"],
 ];
 
-/** The Prism mark (assets/brand/logo-mark*.svg). `glass="white"` for dark tiles, `"indigo"` works anywhere. */
+/** The Prism mark. Use white glass on dark tiles and jade glass on surrounding surfaces. */
 export function LogoMark({ size = 22, glass = "white" }: { size?: number; glass?: "white" | "indigo" }) {
   const id = useId().replace(/:/g, "");
   const white = glass === "white";
-  const beam = white ? "#fff" : "#8a8fa0";
+  const beam = white ? "var(--jade-paper)" : "var(--jade-green)";
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true" className="logo-mark">
       <defs>
@@ -26,9 +26,9 @@ export function LogoMark({ size = 22, glass = "white" }: { size?: number; glass?
             </>
           ) : (
             <>
-              <stop stopColor="#a9a7ff" stopOpacity=".75" />
-              <stop offset=".55" stopColor="#6461f2" stopOpacity=".35" />
-              <stop offset="1" stopColor="#4f4be0" stopOpacity=".55" />
+              <stop stopColor="#c7e5ce" stopOpacity=".75" />
+              <stop offset=".55" stopColor="var(--jade-green)" stopOpacity=".35" />
+              <stop offset="1" stopColor="var(--jade-ink)" stopOpacity=".55" />
             </>
           )}
         </linearGradient>
@@ -41,9 +41,9 @@ export function LogoMark({ size = 22, glass = "white" }: { size?: number; glass?
             </>
           ) : (
             <>
-              <stop stopColor="#c9c8ff" />
-              <stop offset=".5" stopColor="#6461f2" />
-              <stop offset="1" stopColor="#8e8cff" />
+              <stop stopColor="#a4d2b7" />
+              <stop offset=".5" stopColor="var(--jade-green)" />
+              <stop offset="1" stopColor="var(--jade-gold)" />
             </>
           )}
         </linearGradient>

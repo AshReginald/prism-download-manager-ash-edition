@@ -36,6 +36,10 @@ fn portable_dir() -> Option<PathBuf> {
     dir.join("portable.txt").exists().then(|| dir.join("data"))
 }
 
+pub fn is_portable() -> bool {
+    portable_dir().is_some()
+}
+
 pub fn database_path() -> PathBuf {
     data_dir().join("prism.db")
 }
@@ -53,9 +57,11 @@ pub fn tools_dir() -> PathBuf {
     data_dir().join("tools")
 }
 
-/// Default folder for finished downloads (`~/Downloads/Prism` style is avoided:
-/// IDM users expect category sub-folders directly under Downloads).
+/// Portable downloads stay with the application. Installed builds use the system Downloads folder.
 pub fn default_download_dir() -> PathBuf {
+    if let Some(dir) = portable_dir() {
+        return dir.join("downloads");
+    }
     dirs::download_dir()
         .or_else(|| dirs::home_dir().map(|h| h.join("Downloads")))
         .unwrap_or_else(|| PathBuf::from("."))

@@ -1,4 +1,5 @@
 import { createRoot } from "react-dom/client";
+import "./design/heroui.css";
 import "./design/fonts.css";
 import "./design/tokens.css";
 import "./design/base.css";

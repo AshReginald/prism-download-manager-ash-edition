@@ -47,13 +47,13 @@ body {
 img, picture, video, canvas, svg { display: block; max-width: 100%; }
 svg { flex-shrink: 0; }
 
-input, button, textarea, select {
+input, button:where(:not(.button)), textarea, select {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
 }
 
-button { background: none; border: 0; padding: 0; cursor: default; }
+button:where(:not(.button)) { background: none; border: 0; padding: 0; cursor: default; }
 a { color: var(--text-link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
