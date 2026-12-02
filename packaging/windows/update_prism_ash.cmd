@@ -1,5 +1,6 @@
 @echo off
 setlocal DisableDelayedExpansion
+set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules;%ProgramFiles%\WindowsPowerShell\Modules"
 title Prism Ash Edition update
 set "PRISM_UPDATE_DIR=%~dp0."
 echo Preparing Prism setup / update. Please wait...
