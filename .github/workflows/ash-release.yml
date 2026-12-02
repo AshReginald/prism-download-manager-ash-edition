@@ -3,6 +3,12 @@ name: Prism Ash Edition release
 on:
   push:
     tags: ['ash-v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing Ash Edition tag to build
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -13,10 +19,13 @@ jobs:
     runs-on: windows-latest
     permissions:
       contents: write
+    env:
+      ASH_RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          ref: refs/tags/${{ env.ASH_RELEASE_TAG }}
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
         with:
           toolchain: stable-x86_64-pc-windows-msvc
@@ -43,4 +52,4 @@ jobs:
           if (!$package) { throw 'The portable package was not created.' }
           $publishedZip = Join-Path $package.DirectoryName 'Prism-Ash-Edition-windows-x64-portable.zip'
           Move-Item -LiteralPath $package.FullName -Destination $publishedZip
-          gh release create $env:GITHUB_REF_NAME $publishedZip install_prism_ash.ps1 --verify-tag --title "Prism Ash Edition $env:GITHUB_REF_NAME" --notes "Windows x64 portable release. Run install_prism_ash.ps1 or extract the ZIP and open start_prism_ash.cmd."
+          gh release create $env:ASH_RELEASE_TAG $publishedZip install_prism_ash.ps1 --verify-tag --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes "Windows x64 portable release. Run install_prism_ash.ps1 or extract the ZIP and open start_prism_ash.cmd."
