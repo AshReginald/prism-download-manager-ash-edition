@@ -9,7 +9,7 @@ A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGr
 ## Install on Windows x64
 
 1. Download [`install_prism_ash.ps1`](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.ps1) on Windows 10 or 11 (x64).
-2. In File Explorer, right-click the script and select **Run with PowerShell**. On Windows 11, check **Show more options** if needed.
+2. Download [install_prism_ash.cmd](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) to the same folder and double-click it. Errors stay visible until you press a key.
 3. Choose where to put the **Prism Ash Edition** folder and click **OK**. Setup downloads and verifies Prism, installs WebView2 if needed, and opens Prism automatically.
 
 To open Prism later, double-click **start_prism_ash.cmd** in the folder that setup created. Your settings, downloads, and logs are in its **data** folder. The browser extension is optional and can be set up in **Settings → Browser integration**.

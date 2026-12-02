@@ -6,6 +6,19 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
+trap {
+    $detail = $_.Exception.Message
+    $message = "Không thể hoàn tất cài Prism.\n\n$detail\n\nHãy chụp lại cửa sổ này để gửi người hỗ trợ."
+    Write-Host $message -ForegroundColor Red
+    if (!$PSBoundParameters.ContainsKey('Destination')) {
+        try {
+            Add-Type -AssemblyName System.Windows.Forms
+            [System.Windows.Forms.MessageBox]::Show($message, 'Prism Ash Edition - Lỗi cài đặt', 'OK', 'Error') | Out-Null
+        } catch {}
+        Read-Host 'Nhấn Enter để đóng cửa sổ' | Out-Null
+    }
+    exit 1
+}
 if (![System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.Runtime.InteropServices.OSPlatform]::Windows) -or
     [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
     throw 'Prism Ash Edition requires Windows 10 or 11 on an x64 PC.'
@@ -144,9 +157,6 @@ try {
 }
 catch {
     $message = "Prism setup failed while ${step}. $($_.Exception.Message)"
-    if ($interactive -and ('System.Windows.Forms.MessageBox' -as [type])) {
-        [System.Windows.Forms.MessageBox]::Show($message, 'Prism Ash Edition', 'OK', 'Error') | Out-Null
-    }
     throw $message
 }
 finally {
@@ -177,8 +187,5 @@ try {
 }
 catch {
     $message = "Prism was installed to $destinationPath. To open it, double-click start_prism_ash.cmd. $($_.Exception.Message)"
-    if ($interactive) {
-        [System.Windows.Forms.MessageBox]::Show($message, 'Prism Ash Edition', 'OK', 'Warning') | Out-Null
-    }
     throw $message
 }
