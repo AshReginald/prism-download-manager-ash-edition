@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [ValidateNotNullOrEmpty()]
     [string]$Destination
@@ -51,19 +51,33 @@ function Test-WebView2 {
 $repo = 'AshReginald/prism-download-manager-ash-edition'
 $releases = "https://github.com/$repo/releases"
 $packageName = 'Prism-Ash-Edition-windows-x64-portable.zip'
-if (!$PSBoundParameters.ContainsKey('Destination')) {
-    # Windows PowerShell 5.1 sets PSScriptRoot after binding parameters.
-    $Destination = Join-Path $PSScriptRoot 'Prism Ash Edition'
-}
-$destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
-if (Test-Path -LiteralPath $destinationPath) {
-    throw "The folder already exists: $destinationPath. Use -Destination with a new folder so your files are preserved."
-}
-$parent = Split-Path -Parent $destinationPath
-$work = Join-Path $parent ('.prism-ash-install-' + [guid]::NewGuid().ToString('N'))
+$interactive = !$PSBoundParameters.ContainsKey('Destination')
+$work = $null
 
-$step = 'creating a temporary directory'
+$step = 'choosing an installation folder'
 try {
+    if ($interactive) {
+        Add-Type -AssemblyName System.Windows.Forms
+        $picker = New-Object System.Windows.Forms.FolderBrowserDialog
+        try {
+            $picker.Description = 'Chọn nơi đặt thư mục Prism Ash Edition.'
+            $picker.SelectedPath = [Environment]::GetFolderPath('MyDocuments')
+            if ($picker.PSObject.Properties['UseDescriptionForTitle']) {
+                $picker.UseDescriptionForTitle = $true
+            }
+            if ($picker.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
+            $Destination = Join-Path $picker.SelectedPath 'Prism Ash Edition'
+        }
+        finally { $picker.Dispose() }
+    }
+
+    $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
+    if (Test-Path -LiteralPath $destinationPath) {
+        throw "The folder already exists: $destinationPath. Choose a different location to preserve your files."
+    }
+    $parent = Split-Path -Parent $destinationPath
+    $work = Join-Path $parent ('.prism-ash-install-' + [guid]::NewGuid().ToString('N'))
+    $step = 'creating a temporary directory'
     [System.IO.Directory]::CreateDirectory($work) | Out-Null
     $step = 'reading the release checksum'
     $zipUrl = "$releases/latest/download/$packageName"
@@ -127,15 +141,44 @@ try {
     }
     [System.IO.Directory]::Move($stage, $destinationPath)
     Write-Host "Installed Prism Ash Edition to $destinationPath"
-    Write-Host "Start Prism with $(Join-Path $destinationPath 'start_prism_ash.cmd')"
 }
 catch {
-    throw "Prism setup failed while ${step}. $($_.Exception.Message) Get the Windows setup or portable ZIP at $releases/latest."
+    $message = "Prism setup failed while ${step}. $($_.Exception.Message)"
+    if ($interactive -and ('System.Windows.Forms.MessageBox' -as [type])) {
+        [System.Windows.Forms.MessageBox]::Show($message, 'Prism Ash Edition', 'OK', 'Error') | Out-Null
+    }
+    throw $message
 }
 finally {
-    # This uniquely named directory was created directly under the resolved destination parent.
-    $resolvedWork = (Resolve-Path -LiteralPath $work -ErrorAction SilentlyContinue).ProviderPath
-    if ($resolvedWork -and $resolvedWork -eq $work -and (Split-Path -Parent $resolvedWork) -eq $parent) {
-        Remove-Item -LiteralPath $resolvedWork -Recurse -Force -ErrorAction Continue
+    if ($work) {
+        # This uniquely named directory was created directly under the resolved destination parent.
+        $resolvedWork = (Resolve-Path -LiteralPath $work -ErrorAction SilentlyContinue).ProviderPath
+        if ($resolvedWork -and $resolvedWork -eq $work -and (Split-Path -Parent $resolvedWork) -eq $parent) {
+            Remove-Item -LiteralPath $resolvedWork -Recurse -Force -ErrorAction Continue
+        }
     }
+}
+
+try {
+    $data = Join-Path $destinationPath 'data'
+    $temp = Join-Path $data 'temp'
+    [System.IO.Directory]::CreateDirectory($temp) | Out-Null
+
+    $launch = [System.Diagnostics.ProcessStartInfo]::new()
+    $launch.FileName = Join-Path $destinationPath 'prism.exe'
+    $launch.WorkingDirectory = $destinationPath
+    $launch.UseShellExecute = $false
+    # Match start_prism_ash.cmd without changing PowerShell's environment.
+    $launch.EnvironmentVariables['PRISM_DATA_DIR'] = $data
+    $launch.EnvironmentVariables['WEBVIEW2_USER_DATA_FOLDER'] = Join-Path $data 'webview'
+    $launch.EnvironmentVariables['TEMP'] = $temp
+    $launch.EnvironmentVariables['TMP'] = $temp
+    [System.Diagnostics.Process]::Start($launch).Dispose()
+}
+catch {
+    $message = "Prism was installed to $destinationPath. To open it, double-click start_prism_ash.cmd. $($_.Exception.Message)"
+    if ($interactive) {
+        [System.Windows.Forms.MessageBox]::Show($message, 'Prism Ash Edition', 'OK', 'Warning') | Out-Null
+    }
+    throw $message
 }

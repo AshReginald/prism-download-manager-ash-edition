@@ -62,13 +62,13 @@ jobs:
           $notes = @'
           **Cài trên Windows 10 hoặc 11 (64 bit)**
 
-          1. Trong danh sách tệp bên dưới, bấm **Prism-Ash-Edition-windows-x64-setup.exe**.
-          2. Mở tệp vừa tải và bấm **Next**. Nếu muốn đổi thư mục cài, bấm **Browse…** ở màn hình **Choose Install Location**. Bấm **Install** rồi làm theo các nút hiện trên màn hình đến **Finish**.
-          3. Mở **Start** (nút hình logo Windows), gõ **Prism Ash Edition** và bấm vào ứng dụng.
+          1. Trong danh sách tệp bên dưới, tải **install_prism_ash.ps1**.
+          2. Trong thư mục **Tải xuống**, bấm chuột phải vào tệp và chọn **Run with PowerShell**.
+          3. Chọn nơi cài, bấm **OK** và đợi Prism tự mở.
 
           [Hướng dẫn bằng tiếng Việt, từ lúc tải bộ cài đến khi mở tệp đã tải](https://github.com/AshReginald/prism-download-manager-ash-edition/blob/main/docs/huong-dan.md)
 
-          **Portable** — Extract `Prism-Ash-Edition-windows-x64-portable.zip` and open `start_prism_ash.cmd`. The PowerShell helper is also available for portable setup.
+          **Dùng bản ZIP** — Giải nén `Prism-Ash-Edition-windows-x64-portable.zip` rồi mở `start_prism_ash.cmd`.
           '@
           gh release create $env:ASH_RELEASE_TAG $publishedSetup $publishedZip $checksumFile install_prism_ash.ps1 --verify-tag --latest --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes $notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

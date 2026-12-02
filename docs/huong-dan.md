@@ -4,14 +4,15 @@ Hướng dẫn này dành cho máy dùng Windows 10 hoặc 11 loại 64 bit. B�
 
 ## 1. Tải và cài Prism
 
-1. Bấm [Tải bộ cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe). Chờ trình duyệt tải xong tệp **Prism-Ash-Edition-windows-x64-setup.exe**.
-2. Bấm vào tên tệp vừa tải trong trình duyệt để mở. Nếu đã đóng trình duyệt, bấm biểu tượng thư mục màu vàng trên thanh dưới cùng của màn hình. Bên trái, chọn **Tải xuống (Downloads)**, rồi bấm nhanh hai lần vào tệp có tên **Prism-Ash-Edition-windows-x64-setup**.
-3. Khi cửa sổ cài đặt hiện ra, bấm **Next**. Ở màn hình **Choose Install Location** (Chọn nơi cài), bạn có thể giữ nơi đã chọn sẵn. Nếu muốn chọn chỗ khác, bấm **Browse…**, chọn một thư mục bạn có thể ghi tệp vào, rồi bấm **OK**. Xem lại dòng **Destination Folder** để biết chính xác Prism sẽ được cài ở đâu.
-4. Bấm **Install** và đợi. Khi nút **Next** hiện ra, bấm **Next**. Giữ dấu chọn **Run Prism Ash Edition** nếu bạn muốn mở Prism ngay, rồi bấm **Finish**.
-5. Nếu Prism chưa mở, bấm nút **Start** có hình logo Windows trên thanh dưới cùng. Gõ **Prism Ash Edition**, rồi bấm vào ứng dụng có tên đó trong kết quả tìm kiếm.
-6. Lần đầu mở, Prism có thể hiện một cửa sổ chào mừng. Bấm **Bỏ qua (Skip)** ở phía dưới cửa sổ để vào màn hình chính.
+1. Bấm [Tải tệp cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.ps1) và chờ tải xong.
+2. Bấm biểu tượng thư mục màu vàng trên thanh dưới cùng của màn hình. Bên trái, chọn **Tải xuống (Downloads)**. Tìm tệp **install_prism_ash.ps1**. Windows có thể chỉ hiện tên **install_prism_ash**.
+3. Bấm chuột phải vào tệp rồi chọn **Chạy với PowerShell (Run with PowerShell)**. Trên Windows 11, nếu chưa thấy dòng đó, bấm **Hiển thị thêm tùy chọn (Show more options)** trước.
+4. Khi cửa sổ chọn thư mục hiện ra, bấm vào nơi bạn muốn đặt Prism, ví dụ **Tài liệu (Documents)**, rồi bấm **OK**. Tệp cài sẽ tạo thư mục **Prism Ash Edition** bên trong chỗ bạn chọn.
+5. Đợi một lát để Prism tải và tự mở. Nếu có cửa sổ chào mừng, bấm **Bỏ qua (Skip)** để vào màn hình chính.
 
-**Nếu Windows hiện “Smart App Control blocked an app”** — Bản 1.2.15 có thể cài xong rồi bị chặn ngay khi mở. Bấm **Okay** để đóng thông báo. Windows cần bản Prism có chữ ký số đáng tin cậy để xác minh nhà phát hành. Bản ZIP 1.2.15 cũng chưa có chữ ký số. [Giải thích của Microsoft](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+Để mở lại sau này, vào thư mục **Prism Ash Edition** ở chỗ bạn đã chọn và bấm đúp vào **start_prism_ash**. Tên đầy đủ của tệp này là **start_prism_ash.cmd**.
+
+**Nếu Windows hiện “Smart App Control blocked an app”** — Bấm **Okay** để đóng thông báo. Windows 11 có thể chặn cả tệp cài và Prism vì bản 1.2.15 chưa được ký số. [Giải thích của Microsoft](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ## 2. Đổi Prism sang tiếng Việt
 
@@ -42,8 +43,8 @@ Trong danh sách của Prism, bấm chuột phải vào tệp cần xử lý.
 
 ## 5. Cập nhật hoặc gỡ Prism
 
-- **Cập nhật.** Tải lại [bộ cài mới nhất](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe) và mở tệp như lúc cài lần đầu. Dùng cùng nơi cài cũ để giữ cấu hình và lịch sử tải.
-- **Gỡ Prism.** Bấm **Start**, gõ **Prism Ash Edition**, rồi bấm chuột phải vào ứng dụng trong kết quả tìm kiếm. Chọn **Gỡ cài đặt (Uninstall)** và làm theo cửa sổ Windows.
+- **Cập nhật.** Tải lại tệp cài ở mục 1 và chọn một nơi khác để cài bản mới. Giữ thư mục Prism cũ nếu còn tệp tải xuống hoặc lịch sử bạn cần.
+- **Gỡ Prism.** Thoát Prism, rồi đưa thư mục **Prism Ash Edition** vào Thùng rác. Nếu có tệp cần giữ, chép chúng ra ngoài trước. Prism để tệp đã tải và thiết lập trong thư mục **data** theo mặc định.
 
 ## Dùng bản ZIP
 
@@ -51,10 +52,11 @@ Trong danh sách của Prism, bấm chuột phải vào tệp cần xử lý.
 2. Bấm chuột phải vào tệp vừa tải, chọn **Giải nén tất cả (Extract All)**, rồi bấm **Giải nén (Extract)**. Bạn có thể giữ nguyên thư mục Windows đề xuất.
 3. Mở thư mục vừa giải nén và bấm nhanh hai lần vào **start_prism_ash**. Windows có thể hiện đầy đủ tên là **start_prism_ash.cmd**.
 
-Nếu bản ZIP báo thiếu WebView2, dùng bộ cài ở mục 1. Bộ cài đã có sẵn thành phần này.
+Nếu bản ZIP báo thiếu WebView2, dùng tệp cài ở mục 1. Tệp cài sẽ tự tải thành phần này của Microsoft khi cần.
 
 ## Nếu có trục trặc
 
-- **Tải nhầm tệp hoặc không thấy bộ cài.** Dùng đúng nút [Tải bộ cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe). Tên tệp cần có đuôi `.exe`. Nếu không thấy tên tệp trong thư mục **Tải xuống**, xem lại danh sách tải xuống trong trình duyệt.
+- **Không tìm thấy tệp cài.** Tìm **install_prism_ash** trong thư mục **Tải xuống (Downloads)** hoặc mở danh sách tệp đã tải của trình duyệt.
+- **Đã có thư mục Prism Ash Edition.** Mở lại tệp cài và chọn chỗ khác. Thư mục cũ có thể chứa các tệp bạn đã tải.
 - **Prism không tải được tệp từ một trang web.** Thử địa chỉ mẫu ở mục 3. Nếu tệp mẫu tải được, trang bạn muốn tải có thể yêu cầu đăng nhập hoặc nút bạn đã sao chép chỉ dẫn đến một trang xem. Hãy thử tìm nút tải tệp trên trang đó hoặc tải bằng trình duyệt.
 - **Bộ cài báo lỗi hoặc Prism không mở.** Nếu hộp thoại ghi **Smart App Control**, xem hướng dẫn ở mục 1. Với lỗi khác, chụp ảnh hộp thoại và cho biết bạn đã bấm đến bước nào. [Nơi báo lỗi Prism Ash Edition](https://github.com/AshReginald/prism-download-manager-ash-edition/issues)
