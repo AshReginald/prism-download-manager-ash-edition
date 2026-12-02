@@ -6,7 +6,7 @@ if not exist "%~dp0install_prism_ash.ps1" (
   pause
   exit /b 1
 )
-powershell.exe -NoProfile -STA -File "%~dp0install_prism_ash.ps1"
+powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File "%~dp0install_prism_ash.ps1"
 if errorlevel 1 (
   echo.
   echo Prism setup could not finish. Please send a photo of the error above.
