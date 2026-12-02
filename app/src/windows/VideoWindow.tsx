@@ -528,7 +528,7 @@ function ChoiceRow({ c, on, onPick }: { c: VideoChoice; on: boolean; onPick: () 
       <span className="radio" />
       <span className="lbl">
         {t(c.label)}
-        {c.hdr && <span className="badge badge--accent">HDR</span>}
+        {c.hdr && <span className="prism-badge prism-badge--accent">HDR</span>}
         <em>{t(c.subLabel)}</em>
       </span>
       <span className="sz tnum">{c.estSize && !c.subLabel.includes("~") ? `~${formatBytes(c.estSize)}` : ""}</span>
@@ -575,7 +575,7 @@ function Streams({ streams, pageUrl, title }: { streams: SniffedStream[]; pageUr
       <div className="qsec">{t("Streams detected on the page")}</div>
       {streams.map((s) => (
         <div key={s.url} className="stream">
-          <span className="badge">{s.kind.toUpperCase()}</span>
+          <span className="prism-badge">{s.kind.toUpperCase()}</span>
           <span className="ellipsis t-mono" title={s.url}>
             {s.label || s.url}
           </span>

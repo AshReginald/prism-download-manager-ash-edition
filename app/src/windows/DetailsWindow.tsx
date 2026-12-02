@@ -88,13 +88,13 @@ export default function DetailsWindow({ id, simple }: { id: string; simple?: boo
             </button>
           </div>
         </div>
-        <span className={`badge badge--${sv.tone === "neutral" ? "" : sv.tone}`} data-tip={sv.detail}>
+        <span className={`prism-badge prism-badge--${sv.tone === "neutral" ? "" : sv.tone}`} data-tip={sv.detail}>
           {status === "downloading" ? <span className="status-dot status-dot--live" /> : <Icon name={sv.icon} size={12} strokeWidth={2} />}
           {sv.label}
         </span>
-        {item.media?.section && <span className="badge">{t("Part {range}", { range: ltr(formatRange(item.media.section)) })}</span>}
+        {item.media?.section && <span className="prism-badge">{t("Part {range}", { range: ltr(formatRange(item.media.section)) })}</span>}
         {item.resumable !== false && (
-          <span className="badge badge--success">
+          <span className="prism-badge prism-badge--success">
             <Icon name="shield" size={12} strokeWidth={2} /> {t("Resumable")}
           </span>
         )}

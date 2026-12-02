@@ -217,7 +217,7 @@ export default function ModelWindow({ source }: { source: string }) {
           <span className="ellipsis">
             {node.name}
             {have && (
-              <span className="badge badge--success hf-have">{present.listed.includes(node.path) ? t("In the list") : t("Downloaded")}</span>
+              <span className="prism-badge prism-badge--success hf-have">{present.listed.includes(node.path) ? t("In the list") : t("Downloaded")}</span>
             )}
           </span>
           <span className="tnum text-tertiary">{formatBytes(node.size)}</span>
@@ -306,7 +306,7 @@ export default function ModelWindow({ source }: { source: string }) {
                 <Icon name="model" size={16} className="text-tertiary" />
                 <span className="ellipsis">{h.id}</span>
                 <span className="hf-hit__tags">
-                  {h.gguf && <span className="badge badge--accent">GGUF</span>}
+                  {h.gguf && <span className="prism-badge prism-badge--accent">GGUF</span>}
                   {h.gated && <Icon name="lock-closed" size={13} className="text-tertiary" />}
                   {h.downloads != null && (
                     <span className="t-small text-tertiary tnum" data-tip={t("Downloads")}>
@@ -328,15 +328,15 @@ export default function ModelWindow({ source }: { source: string }) {
               <div className="grow">
                 <b className="fname-static ellipsis">{repo.id}</b>
                 <div className="tags">
-                  {repo.pipelineTag && <span className="badge">{repo.pipelineTag}</span>}
-                  {repo.gguf && <span className="badge badge--accent">GGUF</span>}
+                  {repo.pipelineTag && <span className="prism-badge">{repo.pipelineTag}</span>}
+                  {repo.gguf && <span className="prism-badge prism-badge--accent">GGUF</span>}
                   {repo.gated && (
-                    <span className="badge badge--warning">
+                    <span className="prism-badge prism-badge--warning">
                       <Icon name="lock-closed" size={11} /> {t("Gated")}
                     </span>
                   )}
                   {repo.downloads != null && (
-                    <span className="badge" data-tip={t("Downloads")}>
+                    <span className="prism-badge" data-tip={t("Downloads")}>
                       <Icon name="download" size={11} /> {compact(repo.downloads)}
                     </span>
                   )}

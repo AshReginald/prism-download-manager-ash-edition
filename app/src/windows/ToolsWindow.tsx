@@ -328,7 +328,7 @@ export default function ToolsWindow({ request }: { request: ToolsRequest }) {
                     )}
                   </span>
                   {plan?.verdict === "ok" && plan.grade ? (
-                    <span className={`badge badge--${plan.grade === "good" ? "success" : plan.grade === "ok" ? "accent" : "warning"}`} data-tip={t("How it will look or sound")}>
+                    <span className={`prism-badge prism-badge--${plan.grade === "good" ? "success" : plan.grade === "ok" ? "accent" : "warning"}`} data-tip={t("How it will look or sound")}>
                       {t(GRADE_NAMES[plan.grade])}
                     </span>
                   ) : null}

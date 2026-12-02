@@ -125,15 +125,15 @@ export default function TorrentWindow({ source }: { source: string }) {
             <div className="tags">
               {meta ? (
                 <>
-                  <span className="badge">{t("{count} files", { count: meta.files.length })}</span>
-                  <span className="badge t-mono" data-tip={t("Info hash")}>
+                  <span className="prism-badge">{t("{count} files", { count: meta.files.length })}</span>
+                  <span className="prism-badge t-mono" data-tip={t("Info hash")}>
                     {meta.infoHash.slice(0, 12)}…
                   </span>
                 </>
               ) : error ? (
-                <span className="badge badge--danger">{error}</span>
+                <span className="prism-badge prism-badge--danger">{error}</span>
               ) : (
-                <span className="badge badge--accent">
+                <span className="prism-badge prism-badge--accent">
                   <Icon name="retry" size={11} strokeWidth={2.2} className="anim-spin" /> {t("Fetching from peers…")}
                 </span>
               )}

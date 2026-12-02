@@ -721,7 +721,7 @@ function VideoButtonLook({ s }: { s: Settings }) {
       </div>
       {!ready && (
         <p className="vprev__soon">
-          <span className="badge">{t("Coming soon")}</span> {t("The small icon comes with the next update of the browser extension.")}
+          <span className="prism-badge">{t("Coming soon")}</span> {t("The small icon comes with the next update of the browser extension.")}
         </p>
       )}
     </Group>
@@ -943,7 +943,7 @@ export function IntegrationList({ status }: { status: IntegrationStatus | null }
                 <div className="srow__t1">{b.name ?? b.browser}</div>
                 <div className="srow__t2">{b.note?.startsWith("Snap") ? t("The Snap version can't reach Prism. Install the browser's .deb or .rpm package.") : t("The Flatpak version can't reach Prism. Install the browser's .deb or .rpm package.")}</div>
               </div>
-              <span className="badge">{t("Not supported")}</span>
+              <span className="prism-badge">{t("Not supported")}</span>
             </div>
           );
         }
@@ -955,7 +955,7 @@ export function IntegrationList({ status }: { status: IntegrationStatus | null }
               <div className="srow__t2">{!b.installed ? t("Not installed") : ok ? t("Native messaging host registered") : b.registered ? t("Registered for another Prism copy") : t("Not registered")}</div>
             </div>
             {b.installed && (
-              <span className={`badge ${ok ? "badge--success" : "badge--warning"}`}>
+              <span className={`prism-badge ${ok ? "prism-badge--success" : "prism-badge--warning"}`}>
                 <Icon name={ok ? "status-completed" : "warning"} size={12} strokeWidth={2} />
                 {ok ? t("Ready") : t("Needs repair")}
               </span>
@@ -1102,7 +1102,7 @@ function Video({ s }: { s: Settings }) {
     const info = tools?.[key];
     return (
       <Row key={key} title={label} hint={info ? `${info.version ?? t("unknown version")} · ${info.source}${info.path ? ` · ${info.path}` : ""}` : t("Checking…")}>
-        <span className={`badge ${info && info.source !== "missing" ? "badge--success" : "badge--warning"}`}>{info && info.source !== "missing" ? (info.source === "managed" ? t("Managed") : info.source === "system" ? t("System") : t("Custom")) : t("Missing")}</span>
+        <span className={`prism-badge ${info && info.source !== "missing" ? "prism-badge--success" : "prism-badge--warning"}`}>{info && info.source !== "missing" ? (info.source === "managed" ? t("Managed") : info.source === "system" ? t("System") : t("Custom")) : t("Missing")}</span>
       </Row>
     );
   };
@@ -1219,7 +1219,7 @@ function SchedulerShortcut() {
       <Group>
         {queues.map((q) => (
           <Row key={q.id} title={displayName(q.name)} hint={q.schedule.enabled ? `${scheduleSummary(q)}${next.find(([id]) => id === q.id)?.[1] ? ` · ${t("next {time}", { time: next.find(([id]) => id === q.id)?.[1] ?? "" })}` : ""}` : t("Not scheduled")}>
-            <span className={`badge ${q.running ? "badge--accent" : q.schedule.enabled ? "badge--info" : ""}`}>{q.running ? t("Running") : q.schedule.enabled ? t("Scheduled") : t("Manual")}</span>
+            <span className={`prism-badge ${q.running ? "prism-badge--accent" : q.schedule.enabled ? "prism-badge--info" : ""}`}>{q.running ? t("Running") : q.schedule.enabled ? t("Scheduled") : t("Manual")}</span>
           </Row>
         ))}
       </Group>

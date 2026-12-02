@@ -61,11 +61,11 @@ export function BottomPane() {
         <span className="pane__file">
           <span className="ellipsis">{item.fileName}</span>
           {details?.torrent ? (
-            <span className="badge badge--accent">
+            <span className="prism-badge prism-badge--accent">
               {t("Peers")} {details.torrent.peers.length}
             </span>
           ) : details?.segments.length ? (
-            <span className="badge badge--accent">{t("{count} conn", { count: details.segments.filter((s) => s.state === "active").length })}</span>
+            <span className="prism-badge prism-badge--accent">{t("{count} conn", { count: details.segments.filter((s) => s.state === "active").length })}</span>
           ) : null}
         </span>
         <IconButton icon="external" size={15} label={t("Open details window")} onClick={() => actions.details(item.id)} />

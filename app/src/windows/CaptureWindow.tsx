@@ -129,6 +129,7 @@ export default function CaptureWindow({ id }: { id: string }) {
             <input
               className="fname"
               value={name}
+              title={name}
               aria-label={t("File name")}
               spellCheck={false}
               onChange={(e) => {
@@ -138,24 +139,24 @@ export default function CaptureWindow({ id }: { id: string }) {
             />
             <div className="tags">
               {cap?.probing ? (
-                <span className="badge badge--accent">
+                <span className="prism-badge prism-badge--accent">
                   <Icon name="retry" size={11} strokeWidth={2.2} className="anim-spin" /> {t("Checking…")}
                 </span>
               ) : cap?.probeError ? (
-                <span className="badge badge--danger" data-tip={cap.probeError}>
+                <span className="prism-badge prism-badge--danger" data-tip={cap.probeError}>
                   <Icon name="status-error" size={11} strokeWidth={2.2} /> {cap.probeError.length > 36 ? `${cap.probeError.slice(0, 36)}…` : cap.probeError}
                 </span>
               ) : cap?.resumable ? (
-                <span className="badge badge--success">
+                <span className="prism-badge prism-badge--success">
                   <Icon name="check" size={11} strokeWidth={2.4} /> {t("Resumable")}
                 </span>
               ) : cap ? (
-                <span className="badge badge--warning" data-tip={t("The server does not support ranges: one connection, restarts from zero if interrupted")}>
+                <span className="prism-badge prism-badge--warning" data-tip={t("The server does not support ranges: one connection, restarts from zero if interrupted")}>
                   <Icon name="warning" size={11} strokeWidth={2.2} /> {t("Not resumable")}
                 </span>
               ) : null}
-              {cap?.mime && <span className="badge">{cap.mime.split(";")[0]}</span>}
-              {cap && <span className="badge">{hostOf(cap.finalUrl || cap.url) || cap.kind.toUpperCase()}</span>}
+              {cap?.mime && <span className="prism-badge">{cap.mime.split(";")[0]}</span>}
+              {cap && <span className="prism-badge">{hostOf(cap.finalUrl || cap.url) || cap.kind.toUpperCase()}</span>}
             </div>
           </div>
           <div className="big tnum">

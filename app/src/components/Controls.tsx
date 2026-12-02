@@ -124,7 +124,7 @@ export function Select<T extends string | number>({
   return (
     <button
       type="button"
-      className={`input select ${className ?? ""}`}
+      className={`input prism-select ${className ?? ""}`}
       style={width ? { width } : undefined}
       aria-label={label}
       aria-haspopup="menu"

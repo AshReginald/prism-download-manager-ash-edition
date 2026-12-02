@@ -300,7 +300,7 @@
 .tfile__txt small.text-warning { color: var(--warning); }
 .tfile__txt small.text-success { color: var(--success); }
 .tfile__size { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
-.tfile .badge { justify-self: end; }
+.tfile .prism-badge { justify-self: end; }
 .tfile.is-reading { grid-template-columns: 32px minmax(0, 1fr); opacity: 0.75; }
 .tfiles > * { flex: none; }
 .tfiles__more { display: flex; align-items: center; gap: 8px; padding: 4px 4px 2px; }

@@ -115,7 +115,7 @@ export function SchedulerSheet({ initial }: { initial?: string }) {
         <div className="qhead">
           <input className="qhead__name" aria-label={t("Queue name")} value={draft.name} onChange={(e) => set({ name: e.target.value })} />
           {s.enabled && next && (
-            <span className="badge badge--info">
+            <span className="prism-badge prism-badge--info">
               <Icon name="status-scheduled" size={12} strokeWidth={2} /> {t("Next run {time}", { time: next })}
             </span>
           )}
