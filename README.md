@@ -12,7 +12,9 @@ A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGr
 2. Double-click the installer and click **Next**. On **Choose Install Location**, click **Browse…** to select a different folder or keep the suggested location. Then click **Install**. Setup installs for your Windows account and includes Microsoft Edge WebView2 Runtime for offline setup.
 3. Open **Prism Ash Edition** from the Start menu. To update, run the newer Ash Edition installer over the existing installation. To uninstall, find **Prism Ash Edition** in Windows **Settings → Apps**.
 
-The installer does not require administrator rights, Git, PowerShell commands, Node.js, Rust, or Visual Studio. Windows SmartScreen may prompt because the installer is unsigned. The installed app keeps settings, history, and logs in `%APPDATA%\Prism Ash Edition`. The browser extension is optional and can be set up in **Settings → Browser integration**.
+The installer does not require administrator rights, Git, PowerShell commands, Node.js, Rust, or Visual Studio. The installed app keeps settings, history, and logs in `%APPDATA%\Prism Ash Edition`. The browser extension is optional and can be set up in **Settings → Browser integration**.
+
+**Windows 11 Smart App Control.** Version 1.2.15 is unsigned. Windows may finish installing it and then block Prism when it opens. If the message says **Smart App Control blocked an app**, use a release signed by a trusted publisher when one is available. Microsoft explains why this block has no per-app exception. [Smart App Control FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ### Portable
 

@@ -11,7 +11,7 @@ Hướng dẫn này dành cho máy dùng Windows 10 hoặc 11 loại 64 bit. B�
 5. Nếu Prism chưa mở, bấm nút **Start** có hình logo Windows trên thanh dưới cùng. Gõ **Prism Ash Edition**, rồi bấm vào ứng dụng có tên đó trong kết quả tìm kiếm.
 6. Lần đầu mở, Prism có thể hiện một cửa sổ chào mừng. Bấm **Bỏ qua (Skip)** ở phía dưới cửa sổ để vào màn hình chính.
 
-**Nếu Windows hiện “Windows protected your PC”** — Kiểm tra bạn đã tải đúng tệp từ nút tải bộ cài ở trên. Nếu đúng, bấm **More info** rồi **Run anyway** nếu nút này xuất hiện. Nếu máy do cơ quan hoặc trường học quản lý và không hiện nút đó, nhờ người quản lý máy hỗ trợ.
+**Nếu Windows hiện “Smart App Control blocked an app”** — Bản 1.2.15 có thể cài xong rồi bị chặn ngay khi mở. Bấm **Okay** để đóng thông báo. Windows cần bản Prism có chữ ký số đáng tin cậy để xác minh nhà phát hành. Bản ZIP 1.2.15 cũng chưa có chữ ký số. [Giải thích của Microsoft](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
 
 ## 2. Đổi Prism sang tiếng Việt
 
@@ -57,4 +57,4 @@ Nếu bản ZIP báo thiếu WebView2, dùng bộ cài ở mục 1. Bộ cài đ
 
 - **Tải nhầm tệp hoặc không thấy bộ cài.** Dùng đúng nút [Tải bộ cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe). Tên tệp cần có đuôi `.exe`. Nếu không thấy tên tệp trong thư mục **Tải xuống**, xem lại danh sách tải xuống trong trình duyệt.
 - **Prism không tải được tệp từ một trang web.** Thử địa chỉ mẫu ở mục 3. Nếu tệp mẫu tải được, trang bạn muốn tải có thể yêu cầu đăng nhập hoặc nút bạn đã sao chép chỉ dẫn đến một trang xem. Hãy thử tìm nút tải tệp trên trang đó hoặc tải bằng trình duyệt.
-- **Bộ cài báo lỗi hoặc Prism không mở.** Chụp ảnh hộp thoại có chữ báo lỗi. Khi nhờ hỗ trợ, gửi ảnh và nói bạn đã bấm đến bước nào. [Nơi báo lỗi Prism Ash Edition](https://github.com/AshReginald/prism-download-manager-ash-edition/issues)
+- **Bộ cài báo lỗi hoặc Prism không mở.** Nếu hộp thoại ghi **Smart App Control**, xem hướng dẫn ở mục 1. Với lỗi khác, chụp ảnh hộp thoại và cho biết bạn đã bấm đến bước nào. [Nơi báo lỗi Prism Ash Edition](https://github.com/AshReginald/prism-download-manager-ash-edition/issues)
