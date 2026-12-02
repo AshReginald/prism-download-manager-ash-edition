@@ -42,7 +42,7 @@ jobs:
           npm run build --prefix extension
       - name: Build the Windows application
         working-directory: app
-        run: npm run tauri:build:ash
+        run: npm run tauri:build:ash -- --no-bundle
       - name: Package and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,11 +50,7 @@ jobs:
           ./scripts/make-portable.ps1
           $package = Get-ChildItem -LiteralPath packaging/out -File -Filter 'Prism-*-windows-x64-portable.zip' | Select-Object -First 1
           if (!$package) { throw 'The portable package was not created.' }
-          $setup = @(Get-ChildItem -LiteralPath target/release/bundle/nsis -File -Filter '*_x64-setup.exe')
-          if ($setup.Count -ne 1) { throw 'Expected one Windows x64 installer from Tauri.' }
-          $publishedSetup = Join-Path $package.DirectoryName 'Prism-Ash-Edition-windows-x64-setup.exe'
           $publishedZip = Join-Path $package.DirectoryName 'Prism-Ash-Edition-windows-x64-portable.zip'
-          Copy-Item -LiteralPath $setup[0].FullName -Destination $publishedSetup
           Move-Item -LiteralPath $package.FullName -Destination $publishedZip
           $checksumFile = "$publishedZip.sha256"
           (Get-FileHash -LiteralPath $publishedZip -Algorithm SHA256).Hash |
@@ -62,13 +58,15 @@ jobs:
           $notes = @'
           **Cài trên Windows 10 hoặc 11 (64 bit)**
 
-          1. Trong danh sách tệp bên dưới, tải **install_prism_ash.ps1**.
-          2. Tải thêm **install_prism_ash.cmd** vào cùng thư mục, rồi bấm đúp tệp CMD. Nếu có lỗi, cửa sổ sẽ giữ lại để bạn chụp ảnh.
+          1. Trong danh sách tệp bên dưới, tải **install_prism_ash.cmd**.
+          2. Bấm đúp tệp vừa tải. Không cần tải thêm tệp nào khác. Nếu có lỗi, cửa sổ sẽ giữ lại để bạn chụp ảnh.
           3. Chọn nơi cài, bấm **OK** và đợi Prism tự mở.
+
+          **Cập nhật bản cũ:** Thoát Prism từ biểu tượng cạnh đồng hồ, chạy tệp cài mới và chọn chính thư mục Prism Ash Edition đang dùng. Thiết lập, lịch sử và tệp đã tải được giữ lại. Từ bản 1.2.16, chỉ cần bấm đúp **update_prism_ash.cmd** trong thư mục Prism để cập nhật lần sau.
 
           [Hướng dẫn bằng tiếng Việt, từ lúc tải bộ cài đến khi mở tệp đã tải](https://github.com/AshReginald/prism-download-manager-ash-edition/blob/main/docs/huong-dan.md)
 
           **Dùng bản ZIP** — Giải nén `Prism-Ash-Edition-windows-x64-portable.zip` rồi mở `start_prism_ash.cmd`.
           '@
-          gh release create $env:ASH_RELEASE_TAG $publishedSetup $publishedZip $checksumFile install_prism_ash.ps1 install_prism_ash.cmd --verify-tag --latest --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes $notes
+          gh release create $env:ASH_RELEASE_TAG $publishedZip $checksumFile install_prism_ash.ps1 install_prism_ash.cmd --verify-tag --latest --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes $notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

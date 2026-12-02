@@ -9,7 +9,9 @@ $version = (Get-Content (Join-Path $root "app\src-tauri\tauri.conf.json") | Conv
 $stage = Join-Path $root "packaging\out\Prism-$version-portable"
 $zip = Join-Path $root "packaging\out\Prism-$version-windows-x64-portable.zip"
 
-Remove-Item -Recurse -Force $stage -ErrorAction SilentlyContinue
+$stage = [IO.Path]::GetFullPath($stage)
+if ((Split-Path -Parent $stage) -ne (Join-Path $root 'packaging\out')) { throw 'Invalid staging path.' }
+Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item (Join-Path $release "prism.exe") $stage
 Copy-Item (Join-Path $root "app\src-tauri\binaries\prism-native-host-$Target.exe") (Join-Path $stage "prism-native-host.exe")
@@ -23,6 +25,7 @@ if (Test-Path $ext) {
 }
 Copy-Item (Join-Path $root "packaging\windows\PORTABLE-README.txt") $stage
 Copy-Item (Join-Path $root "packaging\windows\start_prism_ash.cmd") $stage
+Copy-Item (Join-Path $root "packaging\windows\update_prism_ash.cmd") $stage
 Copy-Item (Join-Path $root "LICENSE") $stage
 Remove-Item -Force $zip -ErrorAction SilentlyContinue
 # Use standard ZIP entries without a "./" root directory for Windows Explorer.

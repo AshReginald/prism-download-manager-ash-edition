@@ -8,7 +8,7 @@ A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGr
 
 ## Install on Windows x64
 
-1. Download [`install_prism_ash.ps1`](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) on Windows 10 or 11 (x64).
+1. Download [`install_prism_ash.cmd`](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd) on Windows 10 or 11 (x64).
 2. Double-click install_prism_ash.cmd. It downloads and verifies the setup script automatically. Errors stay visible until you press a key.
 3. Choose where to put the **Prism Ash Edition** folder and click **OK**. Setup downloads and verifies Prism, installs WebView2 if needed, and opens Prism automatically.
 
@@ -27,6 +27,12 @@ If **Run with PowerShell** closes before the folder picker appears, Windows Powe
 Prism stores its settings and downloads in the `data` folder next to the launcher. If Windows needs WebView2, install the [Evergreen Runtime from Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). See [the portable guide](packaging/windows/PORTABLE-README.txt) for browser setup.
 
 If setup fails, include the full error text and your Windows version in a [GitHub issue](https://github.com/AshReginald/prism-download-manager-ash-edition/issues). If Prism fails to open and you find a log in **data/logs**, include it.
+
+## Update an existing copy
+
+Quit Prism from its tray icon, then double-click **update_prism_ash.cmd** inside your Prism folder. It downloads the latest release, verifies its checksum, replaces the application files, and opens Prism again. Your `data` directory and extra files stay in place. A failed file replacement restores the previous application files.
+
+For older copies without that file, download the current **install_prism_ash.cmd** above and choose the existing **Prism Ash Edition** folder containing `prism.exe` and `portable.txt`. Confirm the update. You only need to do this once; later releases include the update launcher.
 
 ## Develop from source
 

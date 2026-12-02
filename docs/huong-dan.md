@@ -43,7 +43,8 @@ Trong danh sách của Prism, bấm chuột phải vào tệp cần xử lý.
 
 ## 5. Cập nhật hoặc gỡ Prism
 
-- **Cập nhật.** Tải lại tệp cài ở mục 1 và chọn một nơi khác để cài bản mới. Giữ thư mục Prism cũ nếu còn tệp tải xuống hoặc lịch sử bạn cần.
+- **Cập nhật từ bản 1.2.16 trở đi.** Thoát Prism: bấm chuột phải vào biểu tượng Prism cạnh đồng hồ Windows, chọn **Quit Prism (Thoát)**. Nếu chưa thấy biểu tượng, bấm mũi tên cạnh đồng hồ. Mở thư mục **Prism Ash Edition**, bấm đúp **update_prism_ash.cmd** và đợi Prism tự mở lại. Tệp này tự tải bản mới nhất về đúng chỗ đang dùng. Thư mục **data**, thiết lập, lịch sử và tệp đã tải được giữ lại.
+- **Đang dùng bản cũ, chưa có tệp cập nhật.** Thoát Prism như trên. Tải lại [tệp cài mới nhất](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/install_prism_ash.cmd), bấm đúp để mở. Khi được hỏi chỗ cài, chọn **chính thư mục Prism Ash Edition cũ** (bên trong có **prism.exe** và **portable.txt**), bấm **OK**, rồi bấm **Yes (Có)** để cập nhật. Không cần gỡ bản cũ hay chép dữ liệu sang chỗ khác.
 - **Gỡ Prism.** Thoát Prism, rồi đưa thư mục **Prism Ash Edition** vào Thùng rác. Nếu có tệp cần giữ, chép chúng ra ngoài trước. Prism để tệp đã tải và thiết lập trong thư mục **data** theo mặc định.
 
 ## Dùng bản ZIP
@@ -58,6 +59,6 @@ Nếu bản ZIP báo thiếu WebView2, dùng tệp cài ở mục 1. Tệp cài 
 
 - **Không tìm thấy tệp cài.** Tìm **install_prism_ash** trong thư mục **Tải xuống (Downloads)** hoặc mở danh sách tệp đã tải của trình duyệt.
 - **Bấm Chạy với PowerShell mà không thấy cửa sổ chọn thư mục.** Windows PowerShell có thể đang chặn tệp cài và tự đóng cửa sổ. Nếu máy của bạn cho phép mở Prism, bạn có thể làm theo mục **Dùng bản ZIP** để giải nén trực tiếp. Nếu máy đã báo **Smart App Control** khi mở Prism, cùng bản ZIP đó vẫn có thể bị chặn. [Giải thích của Microsoft về PowerShell](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1)
-- **Đã có thư mục Prism Ash Edition.** Mở lại tệp cài và chọn chỗ khác. Thư mục cũ có thể chứa các tệp bạn đã tải.
+- **Đã có thư mục Prism Ash Edition.** Tệp cài mới sẽ hỏi bạn có muốn cập nhật bản đang dùng không. Chọn **Yes (Có)** để giữ dữ liệu và cập nhật tại chỗ. Nếu báo đây không phải thư mục Prism, chọn đúng thư mục có **prism.exe** và **portable.txt**.
 - **Prism không tải được tệp từ một trang web.** Thử địa chỉ mẫu ở mục 3. Nếu tệp mẫu tải được, trang bạn muốn tải có thể yêu cầu đăng nhập hoặc nút bạn đã sao chép chỉ dẫn đến một trang xem. Hãy thử tìm nút tải tệp trên trang đó hoặc tải bằng trình duyệt.
 - **Bộ cài báo lỗi hoặc Prism không mở.** Nếu hộp thoại ghi **Smart App Control**, xem hướng dẫn ở mục 1. Với lỗi khác, chụp ảnh hộp thoại và cho biết bạn đã bấm đến bước nào. [Nơi báo lỗi Prism Ash Edition](https://github.com/AshReginald/prism-download-manager-ash-edition/issues)

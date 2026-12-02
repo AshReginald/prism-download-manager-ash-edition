@@ -14,5 +14,7 @@ Requires Microsoft Edge WebView2 Runtime. Download the Evergreen Runtime at
 https://developer.microsoft.com/microsoft-edge/webview2/#download-section
 if it is missing. The optional install_prism_ash.ps1 helper also installs it.
 
+To update: quit Prism from its tray icon, then double-click
+update_prism_ash.cmd in this folder. Your data folder is kept in place.
 If Prism cannot open, look in data\logs. Get updates from
 https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest

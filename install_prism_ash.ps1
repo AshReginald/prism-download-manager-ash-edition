@@ -1,14 +1,15 @@
 ﻿[CmdletBinding()]
 param(
     [ValidateNotNullOrEmpty()]
-    [string]$Destination
+    [string]$Destination,
+    [switch]$Update
 )
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 trap {
     $detail = $_.Exception.Message
-    $message = "Không thể hoàn tất cài Prism.\n\n$detail\n\nHãy chụp lại cửa sổ này để gửi người hỗ trợ."
+    $message = "Không thể hoàn tất cài Prism.`n`n$detail`n`nHãy chụp lại cửa sổ này để gửi người hỗ trợ."
     Write-Host $message -ForegroundColor Red
     if (!$PSBoundParameters.ContainsKey('Destination')) {
         try {
@@ -61,11 +62,57 @@ function Test-WebView2 {
     return $false
 }
 
+# Replace only packaged files. The data directory and any extra user files stay
+# in place. Keep the previous package until every replacement has succeeded.
+function Install-PrismFiles([string]$Stage, [string]$Target, [string]$Work) {
+    $allowed = @('prism.exe', 'prism-native-host.exe', 'portable.txt', 'start_prism_ash.cmd',
+        'update_prism_ash.cmd', 'extension', 'PORTABLE-README.txt', 'LICENSE')
+    $items = @(Get-ChildItem -LiteralPath $Stage -Force)
+    foreach ($item in $items) {
+        if ($item.Name -notin $allowed) { throw "Unexpected package entry: $($item.Name)" }
+    }
+    $backup = Join-Path $Work 'previous-version'
+    [IO.Directory]::CreateDirectory($backup) | Out-Null
+    $saved = @()
+    $installed = @()
+    try {
+        foreach ($item in $items) {
+            $dest = Join-Path $Target $item.Name
+            if (Test-Path -LiteralPath $dest) {
+                Move-Item -LiteralPath $dest -Destination (Join-Path $backup $item.Name)
+                $saved += $item.Name
+            }
+            Move-Item -LiteralPath $item.FullName -Destination $dest
+            $installed += $item.Name
+        }
+    }
+    catch {
+        $original = $_
+        try {
+            foreach ($name in $installed) {
+                $path = Join-Path $Target $name
+                # Every path is a validated package entry directly under Target.
+                if ((Split-Path -Parent $path) -ne $Target) { throw 'Invalid rollback path.' }
+                Remove-Item -LiteralPath $path -Recurse -Force
+            }
+            foreach ($name in $saved) {
+                Move-Item -LiteralPath (Join-Path $backup $name) -Destination (Join-Path $Target $name)
+            }
+        }
+        catch {
+            $script:keepWork = $true
+            throw "Không thể khôi phục đầy đủ bản cũ. Bản sao lưu còn tại: $backup. $($_.Exception.Message)"
+        }
+        throw $original
+    }
+}
+
 $repo = 'AshReginald/prism-download-manager-ash-edition'
 $releases = "https://github.com/$repo/releases"
 $packageName = 'Prism-Ash-Edition-windows-x64-portable.zip'
 $interactive = !$PSBoundParameters.ContainsKey('Destination')
 $work = $null
+$keepWork = $false
 
 $step = 'choosing an installation folder'
 try {
@@ -73,20 +120,34 @@ try {
         Add-Type -AssemblyName System.Windows.Forms
         $picker = New-Object System.Windows.Forms.FolderBrowserDialog
         try {
-            $picker.Description = 'Chọn nơi đặt thư mục Prism Ash Edition.'
+            $picker.Description = 'Cài mới: chọn nơi đặt Prism. Cập nhật: chọn thư mục Prism Ash Edition đang dùng.'
             $picker.SelectedPath = [Environment]::GetFolderPath('MyDocuments')
             if ($picker.PSObject.Properties['UseDescriptionForTitle']) {
                 $picker.UseDescriptionForTitle = $true
             }
             if ($picker.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) { return }
-            $Destination = Join-Path $picker.SelectedPath 'Prism Ash Edition'
+            if (Test-Path -LiteralPath (Join-Path $picker.SelectedPath 'prism.exe')) {
+                $Destination = $picker.SelectedPath
+            } else {
+                $Destination = Join-Path $picker.SelectedPath 'Prism Ash Edition'
+            }
         }
         finally { $picker.Dispose() }
     }
 
     $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
-    if (Test-Path -LiteralPath $destinationPath) {
-        throw "The folder already exists: $destinationPath. Choose a different location to preserve your files."
+    $destinationPath = $destinationPath.TrimEnd('\')
+    $updating = Test-Path -LiteralPath $destinationPath
+    if ($Update -and !$updating) { throw 'Không tìm thấy thư mục Prism cần cập nhật.' }
+    if ($updating) {
+        if (!(Test-Path -LiteralPath (Join-Path $destinationPath 'prism.exe') -PathType Leaf) -or
+            !(Test-Path -LiteralPath (Join-Path $destinationPath 'portable.txt') -PathType Leaf)) {
+            throw "Đây không phải thư mục Prism bản portable: $destinationPath. Hãy chọn đúng thư mục có prism.exe và portable.txt."
+        }
+        if ($interactive) {
+            $answer = [Windows.Forms.MessageBox]::Show("Cập nhật Prism tại:`n$destinationPath`n`nDữ liệu và lịch sử tải được giữ lại. Tiếp tục?", 'Cập nhật Prism', 'YesNo', 'Question')
+            if ($answer -ne 'Yes') { return }
+        }
     }
     $parent = Split-Path -Parent $destinationPath
     $work = Join-Path $parent ('.prism-ash-install-' + [guid]::NewGuid().ToString('N'))
@@ -149,18 +210,31 @@ try {
     }
 
     $step = "saving Prism to $destinationPath"
-    if (Test-Path -LiteralPath $destinationPath) {
-        throw "Destination was created during setup: $destinationPath"
+    if ($updating) {
+        Add-Type -AssemblyName System.Windows.Forms
+        # Do not terminate Prism: it must checkpoint active downloads on exit.
+        while (@(Get-Process -Name prism,prism-native-host -ErrorAction SilentlyContinue | Where-Object {
+            $_.Path -and (Split-Path -Parent $_.Path) -eq $destinationPath
+        }).Count -gt 0) {
+            $answer = [Windows.Forms.MessageBox]::Show('Prism vẫn đang chạy. Bấm chuột phải biểu tượng Prism cạnh đồng hồ Windows, chọn Quit Prism (Thoát), rồi bấm Retry (Thử lại) ở đây. Nếu chưa thấy biểu tượng, bấm mũi tên cạnh đồng hồ.', 'Thoát Prism để cập nhật', 'RetryCancel', 'Information')
+            if ($answer -ne 'Retry') { return }
+        }
+        Install-PrismFiles -Stage $stage -Target $destinationPath -Work $work
+        Write-Host "Đã cập nhật Prism tại $destinationPath. Dữ liệu và lịch sử tải được giữ lại."
+    } else {
+        if (Test-Path -LiteralPath $destinationPath) {
+            throw "Destination was created during setup: $destinationPath"
+        }
+        [System.IO.Directory]::Move($stage, $destinationPath)
+        Write-Host "Installed Prism Ash Edition to $destinationPath"
     }
-    [System.IO.Directory]::Move($stage, $destinationPath)
-    Write-Host "Installed Prism Ash Edition to $destinationPath"
 }
 catch {
     $message = "Prism setup failed while ${step}. $($_.Exception.Message)"
     throw $message
 }
 finally {
-    if ($work) {
+    if ($work -and !$keepWork) {
         # This uniquely named directory was created directly under the resolved destination parent.
         $resolvedWork = (Resolve-Path -LiteralPath $work -ErrorAction SilentlyContinue).ProviderPath
         if ($resolvedWork -and $resolvedWork -eq $work -and (Split-Path -Parent $resolvedWork) -eq $parent) {
