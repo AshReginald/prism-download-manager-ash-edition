@@ -1,7 +1,7 @@
 {
   "name": "prism-app",
   "private": true,
-  "version": "1.2.14",
+  "version": "1.2.15",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,7 +13,9 @@
     "build:sidecar": "node ../scripts/build-sidecar.mjs",
     "build:sidecar:debug": "node ../scripts/build-sidecar.mjs --debug",
     "tauri:build": "npm run build:sidecar && tauri build",
-    "tauri:dev": "npm run build:sidecar:debug && tauri dev"
+    "tauri:dev": "npm run build:sidecar:debug && tauri dev",
+    "tauri:build:ash": "node ../scripts/build-sidecar.mjs --ash-edition && tauri build --config src-tauri/tauri.ash.conf.json --features ash-edition",
+    "tauri:dev:ash": "node ../scripts/build-sidecar.mjs --debug --ash-edition && tauri dev --config src-tauri/tauri.ash.conf.json --features ash-edition"
   },
   "dependencies": {
     "@heroui/react": "^3.2.8",

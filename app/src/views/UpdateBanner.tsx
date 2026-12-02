@@ -1,3 +1,4 @@
+import { getIdentifier } from "@tauri-apps/api/app";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect } from "react";
 import { create } from "zustand";
@@ -11,6 +12,7 @@ import { scheduleUpdateChecks, windowEnv } from "../lib/update-schedule";
 
 const SITE = "https://prismdl.site/#download";
 const RELEASES = `${REPO_URL}/releases`;
+const ASH_RELEASES = "https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest";
 
 interface UpdateState {
   info: UpdateInfo | null;
@@ -51,6 +53,10 @@ let lastCheckAt = Date.now();
 export async function checkForUpdates(manual = false): Promise<void> {
   lastCheckAt = Date.now();
   try {
+    if (inTauri && await getIdentifier() === "dev.prism.ash") {
+      if (manual) await openUrl(ASH_RELEASES);
+      return;
+    }
     const info = await api.checkUpdate();
     useUpdate.setState({ info, ...(manual ? { later: null } : {}) });
     if (manual) {

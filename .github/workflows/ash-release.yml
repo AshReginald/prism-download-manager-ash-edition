@@ -42,7 +42,7 @@ jobs:
           npm run build --prefix extension
       - name: Build the Windows application
         working-directory: app
-        run: npm run tauri:build -- --no-bundle --config src-tauri/tauri.ash.conf.json
+        run: npm run tauri:build:ash
       - name: Package and publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,6 +50,25 @@ jobs:
           ./scripts/make-portable.ps1
           $package = Get-ChildItem -LiteralPath packaging/out -File -Filter 'Prism-*-windows-x64-portable.zip' | Select-Object -First 1
           if (!$package) { throw 'The portable package was not created.' }
+          $setup = @(Get-ChildItem -LiteralPath target/release/bundle/nsis -File -Filter '*_x64-setup.exe')
+          if ($setup.Count -ne 1) { throw 'Expected one Windows x64 installer from Tauri.' }
+          $publishedSetup = Join-Path $package.DirectoryName 'Prism-Ash-Edition-windows-x64-setup.exe'
           $publishedZip = Join-Path $package.DirectoryName 'Prism-Ash-Edition-windows-x64-portable.zip'
+          Copy-Item -LiteralPath $setup[0].FullName -Destination $publishedSetup
           Move-Item -LiteralPath $package.FullName -Destination $publishedZip
-          gh release create $env:ASH_RELEASE_TAG $publishedZip install_prism_ash.ps1 --verify-tag --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes "Windows x64 portable release. Run install_prism_ash.ps1 or extract the ZIP and open start_prism_ash.cmd."
+          $checksumFile = "$publishedZip.sha256"
+          (Get-FileHash -LiteralPath $publishedZip -Algorithm SHA256).Hash |
+            Set-Content -LiteralPath $checksumFile -Encoding ascii
+          $notes = @'
+          **Cài trên Windows 10 hoặc 11 (64 bit)**
+
+          1. Trong danh sách tệp bên dưới, bấm **Prism-Ash-Edition-windows-x64-setup.exe**.
+          2. Mở tệp vừa tải. Bấm **Next**, **Install**, rồi **Finish**.
+          3. Mở **Start** (nút hình logo Windows), gõ **Prism Ash Edition** và bấm vào ứng dụng.
+
+          [Hướng dẫn bằng tiếng Việt, từ lúc tải bộ cài đến khi mở tệp đã tải](https://github.com/AshReginald/prism-download-manager-ash-edition/blob/main/docs/huong-dan.md)
+
+          **Portable** — Extract `Prism-Ash-Edition-windows-x64-portable.zip` and open `start_prism_ash.cmd`. The PowerShell helper is also available for portable setup.
+          '@
+          gh release create $env:ASH_RELEASE_TAG $publishedSetup $publishedZip $checksumFile install_prism_ash.ps1 --verify-tag --latest --title "Prism Ash Edition $env:ASH_RELEASE_TAG" --notes $notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

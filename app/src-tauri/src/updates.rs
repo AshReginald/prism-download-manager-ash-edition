@@ -37,7 +37,7 @@ fn can_self_update() -> bool {
 
 #[tauri::command]
 pub async fn check_update(app: AppHandle) -> CmdResult<Option<UpdateInfo>> {
-    if prism_core::paths::is_portable() {
+    if app.config().identifier == "dev.prism.ash" || prism_core::paths::is_portable() {
         return Ok(None);
     }
     let updater = app.updater().map_err(|e| e.to_string())?;
@@ -55,7 +55,7 @@ pub async fn check_update(app: AppHandle) -> CmdResult<Option<UpdateInfo>> {
 
 #[tauri::command]
 pub async fn install_update(app: AppHandle) -> CmdResult<()> {
-    if !can_self_update() {
+    if app.config().identifier == "dev.prism.ash" || !can_self_update() {
         return Err("This installation is updated by your package manager or by hand.".into());
     }
     let update = app

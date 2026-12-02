@@ -10,7 +10,7 @@ pub const DATA_DIR_ENV: &str = "PRISM_DATA_DIR";
 
 /// Per-user application data directory.
 ///
-/// * Windows: `%APPDATA%\Prism`
+/// * Windows: `%APPDATA%\Prism` or `%APPDATA%\Prism Ash Edition`
 /// * Linux:   `$XDG_DATA_HOME/prism` (default `~/.local/share/prism`)
 /// * macOS:   `~/Library/Application Support/Prism`
 ///
@@ -25,6 +25,8 @@ pub fn data_dir() -> PathBuf {
     let base = dirs::data_dir().unwrap_or_else(|| PathBuf::from("."));
     if cfg!(target_os = "linux") {
         base.join("prism")
+    } else if cfg!(all(windows, feature = "ash-edition")) {
+        base.join("Prism Ash Edition")
     } else {
         base.join("Prism")
     }

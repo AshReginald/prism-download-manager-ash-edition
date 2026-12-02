@@ -4,7 +4,7 @@
 //!
 //! | OS | Path |
 //! |---|---|
-//! | Windows | `%APPDATA%\Prism` (e.g. `C:\Users\me\AppData\Roaming\Prism`) |
+//! | Windows | `%APPDATA%\Prism` or `%APPDATA%\Prism Ash Edition` |
 //! | macOS | `~/Library/Application Support/Prism` |
 //! | Linux / other Unix | `$XDG_DATA_HOME/prism` if `XDG_DATA_HOME` is set and absolute, else `~/.local/share/prism` |
 //!
@@ -55,7 +55,14 @@ pub fn resolve_data_dir(
         return Some(PathBuf::from(dir));
     }
     match os {
-        "windows" => non_empty(appdata).map(|a| PathBuf::from(a).join("Prism")),
+        "windows" => non_empty(appdata).map(|a| {
+            let name = if cfg!(feature = "ash-edition") {
+                "Prism Ash Edition"
+            } else {
+                "Prism"
+            };
+            PathBuf::from(a).join(name)
+        }),
         "macos" => non_empty(home).map(|h| {
             PathBuf::from(h)
                 .join("Library")
@@ -246,7 +253,11 @@ mod tests {
         );
         assert_eq!(
             d,
-            Some(PathBuf::from("C:/Users/u/AppData/Roaming").join("Prism"))
+            Some(PathBuf::from(if cfg!(feature = "ash-edition") {
+                "C:/Users/u/AppData/Roaming/Prism Ash Edition"
+            } else {
+                "C:/Users/u/AppData/Roaming/Prism"
+            }))
         );
     }
 

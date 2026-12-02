@@ -4,35 +4,81 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
-    throw 'This installer requires x64 Windows.'
+$ProgressPreference = 'SilentlyContinue'
+if (![System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.Runtime.InteropServices.OSPlatform]::Windows) -or
+    [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne 'X64') {
+    throw 'Prism Ash Edition requires Windows 10 or 11 on an x64 PC.'
 }
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+function Test-WebView2 {
+    $client = 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+    foreach ($hive in [Microsoft.Win32.RegistryHive]::LocalMachine, [Microsoft.Win32.RegistryHive]::CurrentUser) {
+        # Use the 32-bit registry view regardless of which PowerShell process is running.
+        $root = [Microsoft.Win32.RegistryKey]::OpenBaseKey($hive, [Microsoft.Win32.RegistryView]::Registry32)
+        try {
+            $key = $root.OpenSubKey($client)
+            if ($key) {
+                try {
+                    $version = [version]'0.0.0.0'
+                    if ([version]::TryParse($key.GetValue('pv'), [ref]$version) -and $version -gt [version]'0.0.0.0') {
+                        return $true
+                    }
+                }
+                finally { $key.Dispose() }
+            }
+        }
+        finally { $root.Dispose() }
+    }
+    return $false
+}
 
 $repo = 'AshReginald/prism-download-manager-ash-edition'
+$releases = "https://github.com/$repo/releases"
+$packageName = 'Prism-Ash-Edition-windows-x64-portable.zip'
 $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) {
-    throw "Destination already exists. Choose a new folder to preserve your files: $destinationPath"
+    throw "The folder already exists: $destinationPath. Use -Destination with a new folder so your files are preserved."
 }
 $parent = Split-Path -Parent $destinationPath
-New-Item -ItemType Directory -Path $parent -Force | Out-Null
 $work = Join-Path $parent ('.prism-ash-install-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $work | Out-Null
 
+$step = 'creating a temporary directory'
 try {
-    Write-Host 'Finding the latest Prism Ash Edition release...'
-    $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -UserAgent 'Prism-Ash-Installer'
-    $packageName = 'Prism-Ash-Edition-windows-x64-portable.zip'
-    $asset = $release.assets | Where-Object name -eq $packageName | Select-Object -First 1
-    if (!$asset -or $asset.digest -notmatch '^sha256:[a-f0-9]{64}$') {
-        throw 'The latest release is missing the Windows x64 package or its SHA-256 digest.'
+    [System.IO.Directory]::CreateDirectory($work) | Out-Null
+    $step = 'reading the release checksum'
+    $zipUrl = "$releases/latest/download/$packageName"
+    Write-Host 'Reading the Prism Ash Edition release checksum...'
+    $checksumFile = Join-Path $work "$packageName.sha256"
+    try {
+        Invoke-WebRequest -UseBasicParsing -Uri "$zipUrl.sha256" -OutFile $checksumFile
+        $checksum = (Get-Content -LiteralPath $checksumFile -Raw).Trim()
     }
+    catch {
+        if ([int]$_.Exception.Response.StatusCode -ne 404) { throw }
+        # Older releases published their checksum only as GitHub API asset metadata.
+        $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/latest" -UserAgent 'Prism-Ash-Installer'
+        $asset = $release.assets | Where-Object name -eq $packageName | Select-Object -First 1
+        if (!$asset -or $asset.digest -notmatch '^sha256:([a-f0-9]{64})$') {
+            throw 'This release has no valid SHA-256 checksum for the portable ZIP.'
+        }
+        $checksum = $asset.digest.Substring(7)
+        $tag = [uri]::EscapeDataString($release.tag_name)
+        $zipUrl = "$releases/download/$tag/$packageName"
+    }
+    if ($checksum -notmatch '\A[a-f0-9]{64}\z') {
+        throw 'This release has no valid SHA-256 checksum for the portable ZIP.'
+    }
+
+    $step = 'downloading and verifying the portable ZIP'
+    Write-Host 'Downloading the Prism Ash Edition portable ZIP...'
     $zip = Join-Path $work $packageName
-    Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/$repo/releases/download/$($release.tag_name)/$packageName" -OutFile $zip
-    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $asset.digest.Substring(7)) {
+    Invoke-WebRequest -UseBasicParsing -Uri $zipUrl -OutFile $zip
+    if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $checksum) {
         throw 'The downloaded package failed SHA-256 verification.'
     }
 
+    $step = 'extracting the portable ZIP'
     $stage = Join-Path $work 'app'
     Expand-Archive -LiteralPath $zip -DestinationPath $stage
     foreach ($file in 'prism.exe', 'prism-native-host.exe', 'portable.txt', 'start_prism_ash.cmd') {
@@ -41,15 +87,8 @@ try {
         }
     }
 
-    $webviewId = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
-    $webviewKeys = @(
-        "HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$webviewId",
-        "HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$webviewId"
-    )
-    $webviewVersions = foreach ($key in $webviewKeys) {
-        (Get-ItemProperty -LiteralPath $key -Name pv -ErrorAction SilentlyContinue).pv
-    }
-    if (!($webviewVersions | Where-Object { $_ -and $_ -ne '0.0.0.0' })) {
+    if (!(Test-WebView2)) {
+        $step = 'installing Microsoft Edge WebView2 Runtime'
         Write-Host 'Installing Microsoft Edge WebView2 Runtime...'
         $bootstrapper = Join-Path $work 'MicrosoftEdgeWebview2Setup.exe'
         Invoke-WebRequest -UseBasicParsing -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bootstrapper
@@ -58,20 +97,26 @@ try {
             throw 'The WebView2 installer could not be verified as a signed Microsoft executable.'
         }
         $setup = Start-Process -FilePath $bootstrapper -ArgumentList '/silent', '/install' -WindowStyle Hidden -Wait -PassThru
-        if ($setup.ExitCode -ne 0) { throw "WebView2 setup exited with code $($setup.ExitCode)." }
+        if (!(Test-WebView2)) {
+            throw "WebView2 is still missing after setup (exit code $($setup.ExitCode))."
+        }
     }
 
+    $step = "saving Prism to $destinationPath"
     if (Test-Path -LiteralPath $destinationPath) {
         throw "Destination was created during setup: $destinationPath"
     }
     [System.IO.Directory]::Move($stage, $destinationPath)
-    Write-Host "Installed $($release.tag_name) to $destinationPath"
+    Write-Host "Installed Prism Ash Edition to $destinationPath"
     Write-Host "Start Prism with $(Join-Path $destinationPath 'start_prism_ash.cmd')"
+}
+catch {
+    throw "Prism setup failed while ${step}. $($_.Exception.Message) Get the Windows setup or portable ZIP at $releases/latest."
 }
 finally {
     # This uniquely named directory was created directly under the resolved destination parent.
     $resolvedWork = (Resolve-Path -LiteralPath $work -ErrorAction SilentlyContinue).ProviderPath
     if ($resolvedWork -and $resolvedWork -eq $work -and (Split-Path -Parent $resolvedWork) -eq $parent) {
-        Remove-Item -LiteralPath $resolvedWork -Recurse -Force
+        Remove-Item -LiteralPath $resolvedWork -Recurse -Force -ErrorAction Continue
     }
 }

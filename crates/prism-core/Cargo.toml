@@ -6,6 +6,9 @@ license.workspace = true
 rust-version.workspace = true
 description = "Prism application core: download manager, storage, queues, scheduler, browser IPC, video and site grabber."
 
+[features]
+ash-edition = []
+
 [dependencies]
 prism-engine = { workspace = true }
 prism-video = { workspace = true }

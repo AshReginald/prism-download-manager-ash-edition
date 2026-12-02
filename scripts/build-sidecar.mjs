@@ -1,7 +1,7 @@
 // Builds prism-native-host and places it where Tauri's `externalBin` expects it:
 // app/src-tauri/binaries/prism-native-host-<target-triple>[.exe]
 //
-// Usage: node scripts/build-sidecar.mjs [--debug] [--target <triple>]
+// Usage: node scripts/build-sidecar.mjs [--debug] [--target <triple>] [--ash-edition]
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -16,6 +16,7 @@ const triple = targetIdx >= 0 ? args[targetIdx + 1] : process.env.TAURI_ENV_TARG
 
 const cargoArgs = ["build", "-p", "prism-native-host", "--target", triple];
 if (!debug) cargoArgs.push("--release");
+if (args.includes("--ash-edition")) cargoArgs.push("--features", "ash-edition");
 execFileSync("cargo", cargoArgs, { cwd: root, stdio: "inherit" });
 
 const ext = triple.includes("windows") ? ".exe" : "";

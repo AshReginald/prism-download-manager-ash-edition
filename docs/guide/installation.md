@@ -1,5 +1,7 @@
 # Installing Prism
 
+For **Prism Ash Edition**, follow the [Ash Edition installation steps](../../README.md#install-on-windows-x64). This guide covers releases from the upstream Prism project.
+
 Download the latest version from the **[Releases page](https://github.com/FortoGraphy/prism-download-manager/releases/latest)**.
 
 | Your system | Download | Notes |

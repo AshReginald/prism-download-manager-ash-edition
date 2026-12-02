@@ -1,6 +1,12 @@
 {
   "productName": "Prism Ash Edition",
   "identifier": "dev.prism.ash",
+  "bundle": {
+    "targets": ["nsis"],
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller" }
+    }
+  },
   "app": {
     "windows": [
       {

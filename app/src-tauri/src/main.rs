@@ -21,6 +21,8 @@ use tauri_plugin_notification::NotificationExt;
 pub(crate) static QUITTING: AtomicBool = AtomicBool::new(false);
 /// Started with `--background` / `--minimized` (autostart at login passes `--background`).
 pub(crate) static STARTED_IN_BACKGROUND: AtomicBool = AtomicBool::new(false);
+#[cfg(windows)]
+static STARTUP_COMPLETE: AtomicBool = AtomicBool::new(false);
 
 fn main() {
     // Linux: WebKitGTK picks its renderer itself (#36, #41, #44). Prism 1.1.8–1.2.2 forced the
@@ -46,6 +48,12 @@ fn main() {
 {}",
             std::backtrace::Backtrace::force_capture()
         );
+        // Tauri creates startup windows and runs setup on the Ready event. Failures there
+        // panic instead of returning from Builder::build().
+        #[cfg(windows)]
+        if !STARTUP_COMPLETE.load(Ordering::Relaxed) {
+            show_startup_error(&info.to_string());
+        }
         default_hook(info);
     }));
 
@@ -283,10 +291,27 @@ fn main() {
             updates::check_update,
             updates::install_update,
         ])
-        .build(tauri::generate_context!())
-        .expect("error while building Prism");
+        .build(tauri::generate_context!());
+
+    let app = match app {
+        Ok(app) => app,
+        Err(error) => {
+            tracing::error!("Prism failed to start: {error:#}");
+            #[cfg(windows)]
+            show_startup_error(&format!("{error:#}"));
+            #[cfg(not(windows))]
+            eprintln!("Prism failed to start: {error:#}");
+            // Flush the log before exiting the GUI process with an error status.
+            drop(_log_guard);
+            std::process::exit(1);
+        }
+    };
 
     app.run(|app, event| {
+        #[cfg(windows)]
+        if matches!(&event, RunEvent::Ready) {
+            STARTUP_COMPLETE.store(true, Ordering::Relaxed);
+        }
         // Prism lives in the tray: closing the last window must not exit.
         if let RunEvent::ExitRequested { api, code, .. } = &event
             && code.is_none()
@@ -301,6 +326,28 @@ fn main() {
         }
         let _ = (app, event);
     });
+}
+
+#[cfg(windows)]
+fn show_startup_error(error: &str) {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{MB_ICONERROR, MB_OK, MessageBoxW};
+
+    let logs = prism_core::paths::logs_dir();
+    let message = format!(
+        "Prism could not start.\n\n{error}\n\nIf the error mentions WebView2, run Prism Setup or install the Microsoft Edge WebView2 Runtime.\n\nLogs: {}",
+        logs.display()
+    );
+    let message: Vec<u16> = message.encode_utf16().chain([0]).collect();
+    let title: Vec<u16> = "Prism".encode_utf16().chain([0]).collect();
+    // Both strings are null-terminated and remain valid while the dialog is open.
+    unsafe {
+        MessageBoxW(
+            std::ptr::null_mut(),
+            message.as_ptr(),
+            title.as_ptr(),
+            MB_OK | MB_ICONERROR,
+        );
+    }
 }
 
 /// macOS app menu: the standard menu plus "Show Prism" (⌘0), so the main window can always be

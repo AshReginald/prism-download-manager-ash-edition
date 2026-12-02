@@ -44,6 +44,7 @@ tempfile = { workspace = true }
 
 [features]
 default = []
+ash-edition = ["prism-core/ash-edition", "prism-native-host/ash-edition"]
 
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 drag = "2"
@@ -53,4 +54,4 @@ libc = "0.2"
 
 [target.'cfg(windows)'.dependencies]
 winreg = "0.56"
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_Registry", "Win32_UI_Input_KeyboardAndMouse"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_System_Registry", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
