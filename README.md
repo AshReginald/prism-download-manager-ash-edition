@@ -9,7 +9,7 @@ A Windows-focused edition of [Prism Download Manager](https://github.com/FortoGr
 ## Install on Windows x64
 
 1. On Windows 10 or 11 (x64), open the [latest release](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest) and download `Prism-Ash-Edition-windows-x64-setup.exe` under **Assets**.
-2. Double-click the installer and follow the prompts. It installs for your Windows account and includes Microsoft Edge WebView2 Runtime for offline setup.
+2. Double-click the installer and click **Next**. On **Choose Install Location**, click **Browse…** to select a different folder or keep the suggested location. Then click **Install**. Setup installs for your Windows account and includes Microsoft Edge WebView2 Runtime for offline setup.
 3. Open **Prism Ash Edition** from the Start menu. To update, run the newer Ash Edition installer over the existing installation. To uninstall, find **Prism Ash Edition** in Windows **Settings → Apps**.
 
 The installer does not require administrator rights, Git, PowerShell commands, Node.js, Rust, or Visual Studio. Windows SmartScreen may prompt because the installer is unsigned. The installed app keeps settings, history, and logs in `%APPDATA%\Prism Ash Edition`. The browser extension is optional and can be set up in **Settings → Browser integration**.

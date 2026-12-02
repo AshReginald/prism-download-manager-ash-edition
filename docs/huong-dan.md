@@ -6,9 +6,10 @@ Hướng dẫn này dành cho máy dùng Windows 10 hoặc 11 loại 64 bit. B�
 
 1. Bấm [Tải bộ cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe). Chờ trình duyệt tải xong tệp **Prism-Ash-Edition-windows-x64-setup.exe**.
 2. Bấm vào tên tệp vừa tải trong trình duyệt để mở. Nếu đã đóng trình duyệt, bấm biểu tượng thư mục màu vàng trên thanh dưới cùng của màn hình. Bên trái, chọn **Tải xuống (Downloads)**, rồi bấm nhanh hai lần vào tệp có tên **Prism-Ash-Edition-windows-x64-setup**.
-3. Khi cửa sổ cài đặt hiện ra, bấm **Next** để sang bước tiếp theo. Giữ nguyên nơi cài đã được chọn sẵn. Khi thấy **Install**, bấm vào đó và đợi. Bấm **Finish** khi quá trình cài hoàn tất.
-4. Nếu Prism chưa mở, bấm nút **Start** có hình logo Windows trên thanh dưới cùng. Gõ **Prism Ash Edition**, rồi bấm vào ứng dụng có tên đó trong kết quả tìm kiếm.
-5. Lần đầu mở, Prism có thể hiện một cửa sổ chào mừng. Bấm **Bỏ qua (Skip)** ở phía dưới cửa sổ để vào màn hình chính.
+3. Khi cửa sổ cài đặt hiện ra, bấm **Next**. Ở màn hình **Choose Install Location** (Chọn nơi cài), bạn có thể giữ nơi đã chọn sẵn. Nếu muốn chọn chỗ khác, bấm **Browse…**, chọn một thư mục bạn có thể ghi tệp vào, rồi bấm **OK**. Xem lại dòng **Destination Folder** để biết chính xác Prism sẽ được cài ở đâu.
+4. Bấm **Install** và đợi. Khi nút **Next** hiện ra, bấm **Next**. Giữ dấu chọn **Run Prism Ash Edition** nếu bạn muốn mở Prism ngay, rồi bấm **Finish**.
+5. Nếu Prism chưa mở, bấm nút **Start** có hình logo Windows trên thanh dưới cùng. Gõ **Prism Ash Edition**, rồi bấm vào ứng dụng có tên đó trong kết quả tìm kiếm.
+6. Lần đầu mở, Prism có thể hiện một cửa sổ chào mừng. Bấm **Bỏ qua (Skip)** ở phía dưới cửa sổ để vào màn hình chính.
 
 **Nếu Windows hiện “Windows protected your PC”** — Kiểm tra bạn đã tải đúng tệp từ nút tải bộ cài ở trên. Nếu đúng, bấm **More info** rồi **Run anyway** nếu nút này xuất hiện. Nếu máy do cơ quan hoặc trường học quản lý và không hiện nút đó, nhờ người quản lý máy hỗ trợ.
 
