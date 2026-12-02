@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$Destination = (Join-Path $PSScriptRoot 'Prism Ash Edition')
+    [ValidateNotNullOrEmpty()]
+    [string]$Destination
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,6 +11,20 @@ if (![System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform([System.R
     throw 'Prism Ash Edition requires Windows 10 or 11 on an x64 PC.'
 }
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+function Save-ReleaseFile([string]$Uri, [string]$Path) {
+    # Windows PowerShell 5.1 treats brackets in Invoke-WebRequest's OutFile as wildcards.
+    $stream = (Invoke-WebRequest -UseBasicParsing -Uri $Uri).RawContentStream
+    try {
+        $file = [System.IO.File]::Create($Path)
+        try {
+            $stream.Position = 0
+            $stream.CopyTo($file)
+        }
+        finally { $file.Dispose() }
+    }
+    finally { $stream.Dispose() }
+}
 
 function Test-WebView2 {
     $client = 'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
@@ -36,6 +51,10 @@ function Test-WebView2 {
 $repo = 'AshReginald/prism-download-manager-ash-edition'
 $releases = "https://github.com/$repo/releases"
 $packageName = 'Prism-Ash-Edition-windows-x64-portable.zip'
+if (!$PSBoundParameters.ContainsKey('Destination')) {
+    # Windows PowerShell 5.1 sets PSScriptRoot after binding parameters.
+    $Destination = Join-Path $PSScriptRoot 'Prism Ash Edition'
+}
 $destinationPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($Destination)
 if (Test-Path -LiteralPath $destinationPath) {
     throw "The folder already exists: $destinationPath. Use -Destination with a new folder so your files are preserved."
@@ -51,7 +70,7 @@ try {
     Write-Host 'Reading the Prism Ash Edition release checksum...'
     $checksumFile = Join-Path $work "$packageName.sha256"
     try {
-        Invoke-WebRequest -UseBasicParsing -Uri "$zipUrl.sha256" -OutFile $checksumFile
+        Save-ReleaseFile -Uri "$zipUrl.sha256" -Path $checksumFile
         $checksum = (Get-Content -LiteralPath $checksumFile -Raw).Trim()
     }
     catch {
@@ -73,7 +92,7 @@ try {
     $step = 'downloading and verifying the portable ZIP'
     Write-Host 'Downloading the Prism Ash Edition portable ZIP...'
     $zip = Join-Path $work $packageName
-    Invoke-WebRequest -UseBasicParsing -Uri $zipUrl -OutFile $zip
+    Save-ReleaseFile -Uri $zipUrl -Path $zip
     if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $checksum) {
         throw 'The downloaded package failed SHA-256 verification.'
     }
@@ -91,7 +110,7 @@ try {
         $step = 'installing Microsoft Edge WebView2 Runtime'
         Write-Host 'Installing Microsoft Edge WebView2 Runtime...'
         $bootstrapper = Join-Path $work 'MicrosoftEdgeWebview2Setup.exe'
-        Invoke-WebRequest -UseBasicParsing -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -OutFile $bootstrapper
+        Save-ReleaseFile -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' -Path $bootstrapper
         $signature = Get-AuthenticodeSignature -LiteralPath $bootstrapper
         if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'CN=Microsoft Corporation(?:,|$)') {
             throw 'The WebView2 installer could not be verified as a signed Microsoft executable.'

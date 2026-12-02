@@ -44,6 +44,14 @@ Trong danh sách của Prism, bấm chuột phải vào tệp cần xử lý.
 - **Cập nhật.** Tải lại [bộ cài mới nhất](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe) và mở tệp như lúc cài lần đầu. Dùng cùng nơi cài cũ để giữ cấu hình và lịch sử tải.
 - **Gỡ Prism.** Bấm **Start**, gõ **Prism Ash Edition**, rồi bấm chuột phải vào ứng dụng trong kết quả tìm kiếm. Chọn **Gỡ cài đặt (Uninstall)** và làm theo cửa sổ Windows.
 
+## Dùng bản ZIP
+
+1. Bấm [Tải bản ZIP của Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-portable.zip).
+2. Bấm chuột phải vào tệp vừa tải, chọn **Giải nén tất cả (Extract All)**, rồi bấm **Giải nén (Extract)**. Bạn có thể giữ nguyên thư mục Windows đề xuất.
+3. Mở thư mục vừa giải nén và bấm nhanh hai lần vào **start_prism_ash**. Windows có thể hiện đầy đủ tên là **start_prism_ash.cmd**.
+
+Nếu bản ZIP báo thiếu WebView2, dùng bộ cài ở mục 1. Bộ cài đã có sẵn thành phần này.
+
 ## Nếu có trục trặc
 
 - **Tải nhầm tệp hoặc không thấy bộ cài.** Dùng đúng nút [Tải bộ cài Prism](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-setup.exe). Tên tệp cần có đuôi `.exe`. Nếu không thấy tên tệp trong thư mục **Tải xuống**, xem lại danh sách tải xuống trong trình duyệt.

@@ -16,14 +16,11 @@ The installer does not require administrator rights, Git, PowerShell commands, N
 
 ### Portable
 
-The [release assets](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest) also include `Prism-Ash-Edition-windows-x64-portable.zip`. Extract the entire ZIP to a writable folder and open `start_prism_ash.cmd`. Settings, history, the WebView2 profile, temporary files, and the default download folder live under `data`. If the machine lacks WebView2, install the [Evergreen Runtime from Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). See [the portable guide](packaging/windows/PORTABLE-README.txt) for browser setup.
+1. Download [the portable ZIP](https://github.com/AshReginald/prism-download-manager-ash-edition/releases/latest/download/Prism-Ash-Edition-windows-x64-portable.zip).
+2. Right-click the ZIP and choose **Extract All**. Keep the location Windows suggests or pick a folder you can write to, such as **Documents**.
+3. Open the extracted folder and double-click **start_prism_ash.cmd**.
 
-The optional `install_prism_ash.ps1` release asset verifies the ZIP and installs WebView2 if needed. It requires an internet connection and a new destination folder. With no `-Destination`, it creates `Prism Ash Edition` beside the script.
-
-```powershell
-Unblock-File -LiteralPath .\install_prism_ash.ps1
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\install_prism_ash.ps1 -Destination 'D:\Apps\Prism Ash Edition'
-```
+Prism stores its settings and downloads in the `data` folder next to the launcher. If Windows needs WebView2, install the [Evergreen Runtime from Microsoft](https://developer.microsoft.com/microsoft-edge/webview2/#download-section). See [the portable guide](packaging/windows/PORTABLE-README.txt) for browser setup.
 
 If setup fails, include the full error text and your Windows version in a [GitHub issue](https://github.com/AshReginald/prism-download-manager-ash-edition/issues). If Prism fails to open, include the latest file from `%APPDATA%\Prism Ash Edition\logs` or `data\logs` for portable.
 
