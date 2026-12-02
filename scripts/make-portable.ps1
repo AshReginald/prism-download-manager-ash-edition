@@ -25,8 +25,7 @@ Copy-Item (Join-Path $root "packaging\windows\PORTABLE-README.txt") $stage
 Copy-Item (Join-Path $root "packaging\windows\start_prism_ash.cmd") $stage
 Copy-Item (Join-Path $root "LICENSE") $stage
 Remove-Item -Force $zip -ErrorAction SilentlyContinue
-# tar.exe (Windows 10+) writes portable forward-slash paths; Compress-Archive on PS 5.1 does not.
-$bsdtar = Join-Path $env:SystemRoot "System32\tar.exe"   # not Git's GNU tar, which can't write zips
-& $bsdtar -a -c -f $zip -C $stage .
-if ($LASTEXITCODE -ne 0 -or -not (Test-Path $zip)) { throw "tar failed to create $zip" }
+# Use standard ZIP entries without a "./" root directory for Windows Explorer.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory($stage, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 Write-Host "portable: $zip"
