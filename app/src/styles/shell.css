@@ -103,7 +103,18 @@ button.input:focus-visible { box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3p
 
 /* ---- tooltip / menu (portaled, fixed) ---------------------------------------- */
 .tooltip--floating { position: fixed; z-index: var(--z-tooltip); pointer-events: none; white-space: nowrap; max-width: 420px; }
-.menu--floating { position: fixed; z-index: var(--z-dropdown); outline: none; max-height: calc(100vh - 16px); overflow-y: auto; }
+/* Keep our menu separate from HeroUI's full-width .menu and Tailwind's
+   blur-sm utility, which blurs the entire element (including its text). */
+.prism-menu.menu--floating {
+  position: fixed;
+  z-index: var(--z-dropdown);
+  --_blur: var(--blur-sm);
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  outline: none;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+}
 .menu__item { cursor: default; white-space: nowrap; }
 .menu__item.is-disabled { opacity: 0.38; }
 .menu__item.is-disabled.is-hover { background: transparent; color: var(--text-primary); }

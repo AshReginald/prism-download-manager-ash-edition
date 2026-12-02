@@ -49,7 +49,9 @@ function MenuPanel({
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const r = el.getBoundingClientRect();
+    // The opening animation scales the painted rect. Measure the final layout
+    // size so the menu still fits after that animation finishes.
+    const r = { width: el.offsetWidth, height: el.offsetHeight };
     let nx = x;
     let ny = y;
     if (nx + r.width > window.innerWidth - 6) nx = Math.max(6, root ? window.innerWidth - r.width - 6 : x - r.width - (minWidth ?? 0));
@@ -130,7 +132,7 @@ function MenuPanel({
   return (
     <div
       ref={ref}
-      className="menu menu--floating glass-strong blur-sm anim-pop-in"
+      className="prism-menu menu--floating glass-strong anim-pop-in"
       role="menu"
       tabIndex={-1}
       onKeyDown={onKey}
