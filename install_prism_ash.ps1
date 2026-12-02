@@ -213,12 +213,17 @@ try {
     if ($updating) {
         Add-Type -AssemblyName System.Windows.Forms
         # Do not terminate Prism: it must checkpoint active downloads on exit.
-        while (@(Get-Process -Name prism,prism-native-host -ErrorAction SilentlyContinue | Where-Object {
+        while (@(Get-Process -Name prism -ErrorAction SilentlyContinue | Where-Object {
             $_.Path -and (Split-Path -Parent $_.Path) -eq $destinationPath
         }).Count -gt 0) {
             $answer = [Windows.Forms.MessageBox]::Show('Prism vẫn đang chạy. Bấm chuột phải biểu tượng Prism cạnh đồng hồ Windows, chọn Quit Prism (Thoát), rồi bấm Retry (Thử lại) ở đây. Nếu chưa thấy biểu tượng, bấm mũi tên cạnh đồng hồ.', 'Thoát Prism để cập nhật', 'RetryCancel', 'Information')
             if ($answer -ne 'Retry') { return }
         }
+        # Browser native-messaging bridges can outlive the app. They hold no
+        # download state; let the extension reconnect after the replacement.
+        Get-Process -Name prism-native-host -ErrorAction SilentlyContinue | Where-Object {
+            $_.Path -and (Split-Path -Parent $_.Path) -eq $destinationPath
+        } | Stop-Process -Force -ErrorAction Stop
         Install-PrismFiles -Stage $stage -Target $destinationPath -Work $work
         Write-Host "Đã cập nhật Prism tại $destinationPath. Dữ liệu và lịch sử tải được giữ lại."
     } else {
